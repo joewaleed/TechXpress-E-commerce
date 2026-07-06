@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace Lamasat.Infastructure;
+namespace Lamasat.Domain;
 
 public partial class Product
 {
