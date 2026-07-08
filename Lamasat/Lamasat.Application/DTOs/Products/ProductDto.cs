@@ -18,5 +18,6 @@
         public DateTime CreatedAt { get; set; }
         public decimal AverageRating { get; set; }
         public int ReviewsCount { get; set; }
+        public string? HandmadeCreditName { get; set; }
     }
 }

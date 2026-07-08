@@ -1,0 +1,125 @@
+﻿@model Lamasat.Application.DTOs.Product.CreateProductDto
+@inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer Localizer
+
+@{
+    ViewData["Title"] = User.IsInRole("Seeker") ? Localizer["SeekerStudioTitle"] : Localizer["SellerStudioTitle"];
+    bool isSeeker = User.IsInRole("Seeker");
+}
+
+<!DOCTYPE html>
+<html lang="@System.Globalization.CultureInfo.CurrentCulture.TwoLetterISOLanguageName"
+      dir="@(System.Globalization.CultureInfo.CurrentCulture.TextInfo.IsRightToLeft ? "rtl" : "ltr")">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"]</title>
+
+    <link rel="stylesheet" href="~/style/style-vendor-dashboard.css" asp-append-version="true" />
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="studio-body">
+
+    <div class="studio-layout-wrapper">
+
+        <aside class="studio-sidebar">
+            <nav class="studio-nav">
+                <div class="studio-nav-item active">
+                    <i class="fas fa-tachometer-alt"></i> <span>@Localizer["NavDashboard"]</span>
+                </div>
+                <div class="studio-nav-item">
+                    <i class="fas fa-box"></i> <span>@Localizer["NavProducts"]</span>
+                </div>
+                <div class="studio-nav-item">
+                    <i class="fas fa-shopping-cart"></i> <span>@Localizer["NavOrders"]</span>
+                </div>
+                <div class="studio-nav-item">
+                    <i class="fas fa-chart-line"></i> <span>@Localizer["NavAnalytics"]</span>
+                </div>
+            </nav>
+        </aside>
+
+        <main class="studio-main-content">
+
+            <div class="studio-topbar">
+                <div class="studio-welcome">
+                    <h1>@Localizer["WelcomeBack"], @(User.Identity?.Name ?? "Artisan")</h1>
+                    <p>@Localizer["DashboardSubtitle"]</p>
+                </div>
+                <div class="studio-badge">
+                    <i class="fas @(isSeeker ? "fa-hands-helping" : "fa-store")"></i>
+                    <span>@(isSeeker ? Localizer["SeekerPortal"] : Localizer["SellerPortal"])</span>
+                </div>
+            </div>
+
+            <div class="studio-stats-grid">
+                <div class="studio-stat-card">
+                    <h3><i class="fas fa-coins"></i> @Localizer["TotalSales"]</h3>
+                    <div class="studio-stat-number">EGP 4,250.00</div>
+                </div>
+                <div class="studio-stat-card">
+                    <h3><i class="fas fa-clock"></i> @Localizer["PendingOrders"]</h3>
+                    <div class="studio-stat-number">12</div>
+                </div>
+                <div class="studio-stat-card">
+                    <h3><i class="fas fa-wallet"></i> @Localizer["CurrentBalance"]</h3>
+                    <div class="studio-stat-number">EGP 1,840.50</div>
+                </div>
+            </div>
+
+            <div class="studio-form-card">
+                <h3><i class="fas fa-plus-circle"></i> @Localizer["QuickAddProduct"]</h3>
+
+                <form asp-action="CreateProduct" method="post" enctype="multipart/form-data">
+                    <div class="studio-form-grid">
+
+                        @if (isSeeker) {
+                            <div class="studio-field-group studio-full-width-field">
+                                <div class="studio-seeker-banner">
+                                    <label><i class="fas fa-hammer"></i> @Localizer["HandmakerNameLabel"]</label>
+                                    <input type="text" asp-for="HandmadeCreditName" placeholder="@Localizer["HandmakerNamePlaceholder"]" required />
+                                    <small class="studio-field-hint">@Localizer["HandmakerCreditHint"]</small>
+                                </div>
+                            </div>
+                        }
+
+                        <div class="studio-field-group">
+                            <label>@Localizer["ProductName"]</label>
+                            <input type="text" asp-for="Name" placeholder="e.g., Handwoven Carpet" required />
+                        </div>
+
+                        <div class="studio-field-group">
+                            <label>@Localizer["PriceEGP"]</label>
+                            <input type="number" step="0.01" asp-for="Price" placeholder="0.00" required />
+                        </div>
+
+                        <div class="studio-field-group">
+                            <label>@Localizer["Quantity"]</label>
+                            <input type="number" asp-for="Stock" placeholder="10" required />
+                        </div>
+
+                        <div class="studio-field-group">
+                            <label>@Localizer["Category"]</label>
+                            <select asp-for="CategoryId" required>
+                                <option value="1">Pottery</option>
+                                <option value="2">Jewelry</option>
+                                <option value="3">Textiles</option>
+                                <option value="4">Home Decor</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="studio-form-actions">
+                        <button type="submit" class="studio-submit-btn">
+                            <i class="fas fa-save"></i> @Localizer["AddProductBtn"]
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+        </main>
+    </div>
+
+</body>
+</html>

@@ -64,8 +64,7 @@ namespace Lamasat.Application.Services
             return _mapper.Map<IEnumerable<UserDto>>(users);
         }
 
-        public async Task<UserDto> RegisterUserAsync(RegisterDto registerDto)
-        {
+        public async Task<UserDto> RegisterUserAsync(RegisterDto registerDto) {
             if (await _userRepository.EmailExistsAsync(registerDto.Email))
                 throw new Exception("Email already registered");
 
@@ -73,6 +72,7 @@ namespace Lamasat.Application.Services
             user.Password = HashPassword(registerDto.Password);
             user.IsActive = true;
             user.CreatedAt = DateTime.UtcNow;
+            user.Role = registerDto.Role;
 
             await _userRepository.AddAsync(user);
             await _userRepository.SaveChangesAsync();

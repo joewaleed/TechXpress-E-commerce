@@ -19,16 +19,16 @@ namespace Lamasat_MVC.Models
         [Display(Name = "Email")]
         public string Email { get; set; } = string.Empty;
 
-        [Required]
+        [Required(ErrorMessage = "RequiredField")]
         [DataType(DataType.Password)]
-        [MinLength(6)]
+        [MinLength(8, ErrorMessage = "PasswordMinLengthError")]
         [Display(Name = "Password")]
         public string Password { get; set; } = string.Empty;
 
-        [Required]
+        [Required(ErrorMessage = "RequiredField")]
         [DataType(DataType.Password)]
-        [Compare("Password", ErrorMessage = "Passwords do not match")]
-        [Display(Name = "Confirm Password")]
+        [Compare("Password", ErrorMessage = "PasswordsDoNotMatch")]
+        [Display(Name = "ConfirmPassword")]
         public string ConfirmPassword { get; set; } = string.Empty;
 
         [Display(Name = "Phone Number")]
@@ -36,7 +36,8 @@ namespace Lamasat_MVC.Models
 
         public string? Address { get; set; }
 
-        [Display(Name = "Register as Seller")]
-        public bool RegisterAsSeller { get; set; }
+        [Required(ErrorMessage = "RequiredField")]
+        [Display(Name = "UserRole")]
+        public string SelectedRole { get; set; } = "Buyer";
     }
 }

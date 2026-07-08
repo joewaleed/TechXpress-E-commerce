@@ -4,6 +4,8 @@ using Lamasat.Application.Interfaces.Services;
 using Lamasat_MVC.Models;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Http.HttpResults;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
 
@@ -74,45 +76,32 @@ namespace Lamasat_MVC.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> Register(RegisterViewModel model)
-        {
+        public async Task<IActionResult> Register(RegisterViewModel model) {
             if (!ModelState.IsValid)
                 return View(model);
 
-            try
-            {
-                var registerDto = new RegisterDto
-                {
+            try {
+                var registerDto = new RegisterDto {
                     FirstName = model.FirstName,
                     LastName = model.LastName,
                     Email = model.Email,
                     Password = model.Password,
                     PhoneNo = model.PhoneNo,
-                    Address = model.Address
-                };
-
-                var user = await _authService.RegisterAsync(registerDto);
-                await SignInUserAsync(user, null);
-
-                // If user wants to become a seller
-                if (model.RegisterAsSeller)
-                {
-                    var seller = await _sellerService.GetSellerByUserIdAsync(user.UserId);
-                    if (seller == null)
-                    {
-                        await _sellerService.CreateSellerAsync(new CreateSellerDto
-                        {
-                            UserId = user.UserId,
-                            StoreName = $"{user.FirstName}'s Store"
-                        });
+                    Address = model.Address,
+                    Role = model.SelectedRole switch {
+                        "Seller" => "Seller",
+                        "Seeker" => "Seeker",
+                        _ => "Buyer"
                     }
-                }
+                };
+                var user = await _authService.RegisterAsync(registerDto);
+
+                // 3. Sign the user session in cleanly
+                await SignInUserAsync(user, null);
 
                 TempData["Success"] = "Registration successful! Welcome to Lamasat!";
                 return RedirectToAction("Index", "Home");
-            }
-            catch (Exception ex)
-            {
+            } catch (Exception ex) {
                 ModelState.AddModelError("", ex.Message);
                 return View(model);
             }

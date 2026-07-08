@@ -12,7 +12,7 @@ namespace Lamasat.Application.DTOs.Product
 
         [Required]
         [MaxLength(200)]
-        public string Title { get; set; } = string.Empty;
+        public string Name { get; set; } = string.Empty;
 
         [MaxLength(1000)]
         public string? Description { get; set; }
@@ -29,5 +29,6 @@ namespace Lamasat.Application.DTOs.Product
         public int Stock { get; set; }
 
         public string? Images { get; set; }
+        public string? HandmadeCreditName { get; set; }
     }
 }

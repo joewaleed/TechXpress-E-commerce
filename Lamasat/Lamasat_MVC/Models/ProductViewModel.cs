@@ -1,5 +1,6 @@
 ﻿using Lamasat.Application.DTOs.Product;
 using Lamasat.Application.DTOs.Review;
+using System.ComponentModel.DataAnnotations;
 
 namespace Lamasat_MVC.Models
 {
@@ -13,5 +14,8 @@ namespace Lamasat_MVC.Models
         public bool IsInCart { get; set; }
         public string? ErrorMessage { get; set; }
         public string? SuccessMessage { get; set; }
+
+        [MaxLength(150)]
+        public string? HandmadeCreditName { get; set; }
     }
 }

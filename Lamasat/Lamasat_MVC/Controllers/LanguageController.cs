@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc;
 
-namespace Lamasat_reimagined.Controllers {
+namespace Lamasat_MVC.Controllers {
     public class LanguageController : Controller {
 
         [HttpPost]

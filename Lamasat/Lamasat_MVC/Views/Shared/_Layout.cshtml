@@ -1,50 +1,310 @@
-﻿<!DOCTYPE html>
-<html lang="en">
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@using Microsoft.AspNetCore.Builder
+@using Microsoft.Extensions.Options
+@inject IViewLocalizer Localizer
+@inject IOptions<RequestLocalizationOptions> LocOptions
+@{
+    // Retrieve the current request's culture details
+    var requestCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture;
+    var currentCulture = requestCulture?.Culture.Name ?? "ar";
+    var isRtl = currentCulture.StartsWith("ar", StringComparison.OrdinalIgnoreCase);
+
+    var cultureItems = LocOptions.Value.SupportedCultures
+        .Select(c => new SelectListItem { Value = c.Name, Text = c.NativeName })
+        .ToList();
+}
+
+<!DOCTYPE html>
+<html lang="@currentCulture" dir="@(isRtl ? "rtl" : "ltr")">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - Lamasat_MVC</title>
-    <script type="importmap"></script>
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/Lamasat_MVC.styles.css" asp-append-version="true" />
+    <title>@ViewData["Title"] - Lamsat</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/style/style.css" asp-append-version="true">
+
+    @await RenderSectionAsync("HeadStyles", required: false)
+
+    <style>
+            .premium-lang-select {
+                position: relative;
+                display: inline-flex;
+                align-items: center;
+                background: rgba(255, 255, 255, 0.8);
+                border: 1px solid #e5e0da;
+                padding: 6px 36px 6px 14px !important;
+                border-radius: 20px;
+                font-family: 'Montserrat', sans-serif;
+                font-size: 0.82rem;
+                letter-spacing: 0.5px;
+                color: #333;
+                cursor: pointer;
+                outline: none;
+                appearance: none;
+                -webkit-appearance: none;
+                -moz-appearance: none;
+                transition: all 0.25s ease;
+                min-width: 120px !important;
+                width: auto;
+            }
+
+            html[dir="rtl"] .premium-lang-select {
+                padding: 6px 14px 6px 36px !important;
+            }
+
+            .premium-lang-select:hover {
+                border-color: #c19a6b;
+                background: #fff;
+                box-shadow: 0 2px 8px rgba(193, 154, 107, 0.1);
+            }
+
+            .lang-wrapper {
+                position: relative;
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+            }
+
+                .lang-wrapper i {
+                    color: #c19a6b;
+                    font-size: 0.85rem;
+                }
+
+                .lang-wrapper::after {
+                    content: "\f107";
+                    font-family: "Font Awesome 5 Free";
+                    font-weight: 900;
+                    position: absolute;
+                    right: 14px;
+                    top: 50%;
+                    transform: translateY(-50%);
+                    color: #888;
+                    pointer-events: none;
+                    font-size: 0.75rem;
+                    z-index: 2;
+                }
+
+            html[dir="rtl"] .lang-wrapper::after {
+                right: auto;
+                left: 14px;
+            }
+
+            .role-pill-badge {
+                display: inline-flex;
+                align-items: center;
+                padding: 6px 14px;
+                border-radius: 20px;
+                font-family: 'Montserrat', sans-serif;
+                font-size: 0.78rem;
+                font-weight: 600;
+                letter-spacing: 0.5px;
+                text-transform: uppercase;
+                text-decoration: none;
+                transition: all 0.2s ease;
+                box-shadow: 0 2px 5px rgba(0,0,0,0.04);
+            }
+
+            .role-pill-admin {
+                background-color: #fff0f0;
+                color: #d9534f;
+                border: 1px solid #ffdede;
+            }
+
+                .role-pill-admin:hover {
+                    background-color: #d9534f;
+                    color: #fff;
+                }
+
+            .role-pill-seller {
+                background-color: #f4f0ea;
+                color: #c19a6b;
+                border: 1px solid #eae1d4;
+            }
+
+                .role-pill-seller:hover {
+                    background-color: #c19a6b;
+                    color: #fff;
+                }
+
+            .logo-img-wrapper {
+                display: flex;
+                align-items: center;
+                height: 55px;
+                margin-top: 5px;
+                margin-bottom: 5px;
+            }
+
+            .logo-img {
+                max-height: 100%;
+                width: auto;
+                object-fit: contain;
+            }
+
+            .footer-col ul li a, .footer-legal li a {
+                color: #a0a0a0 !important;
+                transition: color 0.25s ease;
+            }
+
+                .footer-col ul li a:hover, .footer-legal li a:hover {
+                    color: #c19a6b !important;
+                    text-decoration: none;
+                }
+    </style>
 </head>
 <body>
     <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">Lamasat_MVC</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-                        </li>
-                    </ul>
+        <div class="announcement-bar">
+            <span>@Localizer["AnnouncementText"]</span>
+        </div>
+
+        <nav class="navbar">
+            <a asp-controller="Home" asp-action="Index" class="logo-img-wrapper">
+                <img src="/images/logo.png" alt="Lamsat" class="logo-img" onerror="this.onerror=null; this.outerHTML='<span class=\'logo\'>Lams<span>a</span>t</span>';" />
+            </a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a asp-controller="Home" asp-action="Index" class="active">@Localizer["NavHome"]</a></li>
+                <li><a href="/pages/jewelry.html">@Localizer["NavJewelry"]</a></li>
+                <li><a href="/pages/shop.html">@Localizer["NavPottery"]</a></li>
+                <li><a href="/pages/textiles.html">@Localizer["NavTextiles"]</a></li>
+                <li><a href="/pages/homedecor.html">@Localizer["NavHomeDecor"]</a></li>
+            </ul>
+
+            <div class="nav-icons">
+                <div class="language-selector" style="display: inline-block;">
+                    <form asp-controller="Language" asp-action="Index" method="post" id="langForm" style="margin: 0;">
+                        <div class="lang-wrapper">
+                            <i class="fas fa-globe"></i>
+                            <select name="culture" onchange="document.getElementById('langForm').submit();" class="premium-lang-select">
+                                @foreach (var culture in cultureItems) {
+                                    if (culture.Value == currentCulture) {
+                                        <option value="@culture.Value" selected style="background: #fff; color: #222;">@culture.Text</option>
+                                    } else {
+                                        <option value="@culture.Value" style="background: #fff; color: #222;">@culture.Text</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+                    </form>
                 </div>
+                <button class="icon-btn" onclick="openSearch()"><i class="fas fa-search"></i></button>
+                <button class="icon-btn" onclick="openCartModal()" style="position:relative;"><i class="fas fa-shopping-bag"></i><span class="cart-badge" id="cartBadge">0</span></button>
+                <button class="icon-btn" onclick="openWishlistModal()" style="position:relative;"><i class="far fa-heart" id="wishIcon"></i><span class="wishlist-badge" id="wishlistBadge">0</span></button>
+
+                @if (User.Identity.IsAuthenticated) {
+                    if (User.IsInRole("Admin")) {
+                        <a class="role-pill-badge role-pill-admin" asp-controller="Admin" asp-action="Dashboard">@Localizer["RoleAdmin"]</a>
+                    } else if (User.IsInRole("Seller")) {
+                        <a asp-action="Index" asp-controller="Studio" class="role-pill-badge role-pill-seller">@Localizer["RoleSeller"]</a>
+                    }
+                    else if (User.IsInRole("Seeker")) {
+                        <a asp-action="Index" asp-controller="Studio" class="role-pill-badge role-pill-seller">
+                            @Localizer["RoleSeeker"]
+                        </a>
+                    }
+
+                    <form asp-controller="Auth" asp-action="Logout" method="post" style="display: inline; margin-left: 10px;">
+                        <button type="submit" class="icon-btn" title="@Localizer["TipLogout"]"><i class="fas fa-sign-out-alt"></i></button>
+                    </form>
+                } else {
+                    <a asp-controller="Auth" asp-action="Login" class="icon-btn" title="@Localizer["TipLogin"]"><i class="far fa-user"></i></a>
+                }
+
+                <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
             </div>
         </nav>
     </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
+
+    @RenderBody()
+
+    <div class="search-overlay" id="searchOverlay">
+        <div class="search-container">
+            <div class="search-header">
+                <h3><i class="fas fa-search" style="color: var(--primary);"></i> @Localizer["SearchTitle"]</h3>
+                <button class="search-close" onclick="closeSearch()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="search-input-wrapper">
+                <input type="text" id="searchInput" placeholder="@Localizer["SearchPlaceholder"]" oninput="performSearch()" autofocus>
+            </div>
+            <div class="search-results" id="searchResults">
+                <div class="no-results">
+                    <i class="fas fa-search" style="font-size: 2rem; opacity: 0.5; display: block; margin-bottom: 10px;"></i>
+                    <p>@Localizer["SearchInitialPrompt"]</p>
+                </div>
+            </div>
+        </div>
     </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - Lamasat_MVC - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+    <div class="overlay" id="cartOverlay">
+        <div class="modal">
+            <button class="modal-close" onclick="closeCartModal()">✕</button>
+            <h2>@Localizer["CartTitle"]</h2>
+            <div id="cartItems"></div>
+            <div class="cart-total" id="cartTotalRow" style="display:none;"><span>@Localizer["CartTotal"]</span><span id="cartTotalPrice"></span></div>
+            <button class="btn-full" id="checkoutBtn" style="display:none;" onclick="goToCheckout()">@Localizer["CartCheckoutBtn"] →</button>
+        </div>
+    </div>
+
+    <div class="overlay" id="wishlistOverlay">
+        <div class="modal">
+            <button class="modal-close" onclick="closeWishlistModal()">✕</button>
+            <h2>@Localizer["WishlistTitle"]</h2>
+            <div id="wishlistItems"></div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="logo-footer">Lamsat</div>
+                <p>@Localizer["FooterTagline"]</p>
+            </div>
+            <div class="footer-col">
+                <h4>@Localizer["FooterHeadingShop"]</h4>
+                <ul>
+                    <li><a href="/pages/jewelry.html">@Localizer["NavJewelry"]</a></li>
+                    <li><a href="/pages/shop.html">@Localizer["NavPottery"]</a></li>
+                    <li><a href="/pages/textiles.html">@Localizer["NavTextiles"]</a></li>
+                    <li><a href="/pages/homedecor.html">@Localizer["NavHomeDecor"]</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>@Localizer["FooterHeadingAbout"]</h4>
+                <ul>
+                    <li><a href="/pages/artisan.html">@Localizer["FooterLinkArtisans"]</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>@Localizer["FooterHeadingSupport"]</h4>
+                <ul>
+                    <li><a href="#">@Localizer["FooterLinkShipping"]</a></li>
+                    <li><a href="#">@Localizer["FooterLinkReturns"]</a></li>
+                    <li><a href="#">@Localizer["FooterLinkContact"]</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>@Localizer["FooterHeadingLegal"]</h4>
+                <ul>
+                    <li><a href="#">@Localizer["FooterLinkPrivacy"]</a></li>
+                    <li><a href="#">@Localizer["FooterLinkTerms"]</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p class="footer-copyright">@Localizer["FooterCopyright"]</p>
+            <ul class="footer-legal">
+                <li><a href="#">@Localizer["FooterLinkPrivacy"]</a></li>
+                <li><a href="#">@Localizer["FooterLinkTerms"]</a></li>
+            </ul>
         </div>
     </footer>
-    <script src="~/lib/jquery/dist/jquery.min.js"></script>
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    <div id="toastContainer"></div>
+
+    <script src="/js/js.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

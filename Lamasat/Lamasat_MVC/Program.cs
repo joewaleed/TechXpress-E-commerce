@@ -1,5 +1,4 @@
-﻿using System.Text;
-using Lamasat.Application.Interfaces;
+﻿using Lamasat.Application.Interfaces;
 using Lamasat.Application.Interfaces.Services;
 using Lamasat.Application.Mappings;
 using Lamasat.Application.Services;
@@ -10,9 +9,11 @@ using Lamasat.Infrastructure.Repositories;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Localization;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
+using System.Text;
 
 namespace Lamasat_MVC
 {
@@ -26,22 +27,32 @@ namespace Lamasat_MVC
             // 1. Add services to the container
             // ========================================
 
-            builder.Services.AddControllersWithViews().AddViewLocalization();
+            builder.Services.AddControllersWithViews()
+             .AddViewLocalization()
+             .AddDataAnnotationsLocalization(options => {
+                 options.DataAnnotationLocalizerProvider = (type, factory) =>
+                     factory.Create(typeof(SharedResource));
+             });
 
             builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
 
-            builder.Services.Configure<RequestLocalizationOptions> (options => {
+            builder.Services.Configure<RequestLocalizationOptions>(options => {
                 var supportedCultures = new[] { "ar", "en" };
+
                 options.SetDefaultCulture(supportedCultures[0])
                        .AddSupportedCultures(supportedCultures)
                        .AddSupportedUICultures(supportedCultures);
-              });
 
-                // ========================================
-                // 2. Session Configuration
-                // ========================================
+                options.RequestCultureProviders.Clear();
 
-                builder.Services.AddDistributedMemoryCache();
+                options.RequestCultureProviders.Add(new CookieRequestCultureProvider());
+            });
+
+            // ========================================
+            // 2. Session Configuration
+            // ========================================
+
+            builder.Services.AddDistributedMemoryCache();
             builder.Services.AddSession(options =>
             {
                 options.IdleTimeout = TimeSpan.FromMinutes(30);
@@ -246,11 +257,11 @@ namespace Lamasat_MVC
                 app.UseHsts();
             }
 
-            app.UseRequestLocalization();
-
             app.UseHttpsRedirection();
             app.UseStaticFiles();
             app.UseRouting();
+
+            app.UseRequestLocalization();
 
             // ========================================
             // 16. Session - Important order!
