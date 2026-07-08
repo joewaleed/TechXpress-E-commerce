@@ -26,13 +26,22 @@ namespace Lamasat_MVC
             // 1. Add services to the container
             // ========================================
 
-            builder.Services.AddControllersWithViews();
+            builder.Services.AddControllersWithViews().AddViewLocalization();
 
-            // ========================================
-            // 2. Session Configuration
-            // ========================================
+            builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
 
-            builder.Services.AddDistributedMemoryCache();
+            builder.Services.Configure<RequestLocalizationOptions> (options => {
+                var supportedCultures = new[] { "ar", "en" };
+                options.SetDefaultCulture(supportedCultures[0])
+                       .AddSupportedCultures(supportedCultures)
+                       .AddSupportedUICultures(supportedCultures);
+              });
+
+                // ========================================
+                // 2. Session Configuration
+                // ========================================
+
+                builder.Services.AddDistributedMemoryCache();
             builder.Services.AddSession(options =>
             {
                 options.IdleTimeout = TimeSpan.FromMinutes(30);
@@ -236,6 +245,8 @@ namespace Lamasat_MVC
                 app.UseExceptionHandler("/Home/Error");
                 app.UseHsts();
             }
+
+            app.UseRequestLocalization();
 
             app.UseHttpsRedirection();
             app.UseStaticFiles();
