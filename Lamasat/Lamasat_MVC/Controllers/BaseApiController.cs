@@ -8,7 +8,6 @@ namespace Lamasat.API.Controllers
     {
         protected IActionResult HandleResult(object? result, string message = "Success")
         {
-            // تحقق جيد من أن النتيجة ليست null، لأن إرجاع null في Ok يعتبر ممارسة غير جيدة
             if (result == null)
             {
                 return NotFound(new { Success = false, Message = "Data not found" });
