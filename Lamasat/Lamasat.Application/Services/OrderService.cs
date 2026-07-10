@@ -12,8 +12,7 @@ namespace Lamasat.Application.Services
         private readonly IProductRepository _productRepository;
         private readonly IPaymentRepository _paymentRepository;
         private readonly IMapper _mapper;
-        private const decimal PLATFORM_CUT_PERCENTAGE = 0.05m; // 5%
-
+        private const decimal PLATFORM_CUT_PERCENTAGE = 0.05m;  
         public OrderService(
             IOrderRepository orderRepository,
             IProductRepository productRepository,
@@ -46,8 +45,7 @@ namespace Lamasat.Application.Services
 
         public async Task<OrderDto> CreateOrderAsync(CreateOrderDto createDto)
         {
-            // 1. Calculate total amount and validate stock
-            decimal totalAmount = 0;
+                         decimal totalAmount = 0;
             var orderItems = new List<OrderItem>();
 
             foreach (var item in createDto.Items)
@@ -68,15 +66,12 @@ namespace Lamasat.Application.Services
                     UnitPrice = product.Price
                 });
 
-                // Update stock
-                await _productRepository.UpdateStockAsync(item.ProductId, -item.Quantity);
+                                 await _productRepository.UpdateStockAsync(item.ProductId, -item.Quantity);
             }
 
-            // 2. Calculate platform cut
-            var platformCut = totalAmount * PLATFORM_CUT_PERCENTAGE;
+                         var platformCut = totalAmount * PLATFORM_CUT_PERCENTAGE;
 
-            // 3. Create order
-            var order = new Order
+                         var order = new Order
             {
                 UserId = createDto.UserId,
                 TotalAmount = totalAmount,
@@ -89,8 +84,7 @@ namespace Lamasat.Application.Services
             await _orderRepository.AddAsync(order);
             await _orderRepository.SaveChangesAsync();
 
-            // 4. Create payment
-            var payment = new Payment
+                         var payment = new Payment
             {
                 OrderId = order.OrderId,
                 Method = createDto.PaymentMethod,
@@ -101,8 +95,7 @@ namespace Lamasat.Application.Services
             await _paymentRepository.AddAsync(payment);
             await _paymentRepository.SaveChangesAsync();
 
-            // 5. Return order with details
-            var createdOrder = await _orderRepository.GetOrderWithDetailsAsync(order.OrderId);
+                         var createdOrder = await _orderRepository.GetOrderWithDetailsAsync(order.OrderId);
             return _mapper.Map<OrderDto>(createdOrder);
         }
 
@@ -133,18 +126,15 @@ namespace Lamasat.Application.Services
             if (order == null || order.Status != "Pending")
                 return false;
 
-            // Return stock to products
-            foreach (var item in order.OrderItems)
+                         foreach (var item in order.OrderItems)
             {
                 await _productRepository.UpdateStockAsync(item.ProductId, item.Quantity);
             }
 
-            // Update order status
-            order.Status = "Cancelled";
+                         order.Status = "Cancelled";
             await _orderRepository.SaveChangesAsync();
 
-            // Update payment status
-            if (order.Payment != null)
+                         if (order.Payment != null)
             {
                 order.Payment.Status = "Cancelled";
                 await _paymentRepository.SaveChangesAsync();

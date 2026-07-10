@@ -54,15 +54,12 @@ namespace Lamasat.Application.Services
         }
 
         public async Task ToggleUserStatusAsync(int userId, bool isActive) {
-            // 1. Fetch the user from your repository
-            var user = await _userRepository.GetByIdAsync(userId);
+                         var user = await _userRepository.GetByIdAsync(userId);
 
             if (user != null) {
-                // 2. Update the status
-                user.IsActive = isActive;
+                                 user.IsActive = isActive;
 
-                // 3. Save the changes
-                await _userRepository.UpdateUserProfileAsync(user);
+                                 await _userRepository.UpdateUserProfileAsync(user);
             }
         }
 
@@ -165,25 +162,14 @@ namespace Lamasat.Application.Services
 
         #region Password Hashing Methods
 
-        /// <summary>
-        /// Hashes a password using SHA256
-        /// </summary>
-        /// <param name="password">Plain text password</param>
-        /// <returns>Hashed password as Base64 string</returns>
-        private string HashPassword(string password)
+                                                     private string HashPassword(string password)
         {
             using var sha256 = SHA256.Create();
             var hashedBytes = sha256.ComputeHash(Encoding.UTF8.GetBytes(password));
             return Convert.ToBase64String(hashedBytes);
         }
 
-        /// <summary>
-        /// Verifies a password against a hash
-        /// </summary>
-        /// <param name="password">Plain text password to verify</param>
-        /// <param name="hashedPassword">Stored hashed password</param>
-        /// <returns>True if password matches</returns>
-        private bool VerifyPassword(string password, string hashedPassword)
+                                                              private bool VerifyPassword(string password, string hashedPassword)
         {
             return HashPassword(password) == hashedPassword;
         }

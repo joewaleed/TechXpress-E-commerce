@@ -246,8 +246,7 @@
 </style>
 
 <script>
-    // Tab switching engine script
-    function showSection(sectionId) {
+         function showSection(sectionId) {
         document.querySelectorAll('.section-panel').forEach(panel => {
             panel.style.display = 'none';
         });
@@ -262,14 +261,12 @@
         if(targetTab) targetTab.classList.add('active');
     }
 
-    // Live controller parameter mapping routing state hook
-    window.addEventListener('DOMContentLoaded', (event) => {
+         window.addEventListener('DOMContentLoaded', (event) => {
         var initialTab = '@(ViewBag.ActiveTab ?? "dashboard")';
         showSection(initialTab);
     });
 
-    // Interactive confirmation intercept functionality
-    let targetedFormId = null;
+         let targetedFormId = null;
 
     function askConfirmation(userId, fullName, methodAction) {
         targetedFormId = "statusForm-" + userId;
@@ -278,8 +275,7 @@
         const messageEl = document.getElementById('modalMessage');
         const confirmBtn = document.getElementById('modalConfirmBtn');
 
-        // Dynamic content insertion based on user interaction type
-        if (methodAction === 'Ban') {
+                 if (methodAction === 'Ban') {
             titleEl.textContent = "Ban User Account";
             messageEl.innerHTML = `Are you sure you want to ban <strong>"${fullName}"</strong>? They will temporarily lose access to platform services.`;
             confirmBtn.textContent = "Ban Account";
@@ -291,15 +287,13 @@
             confirmBtn.className = "btn-modal-confirm confirm-unban";
         }
 
-        // Action routing hook
-        confirmBtn.onclick = function() {
+                 confirmBtn.onclick = function() {
             if (targetedFormId) {
                 document.getElementById(targetedFormId).submit();
             }
         };
 
-        // Reveal view component layout overlay
-        document.getElementById('confirmationModal').style.display = 'flex';
+                 document.getElementById('confirmationModal').style.display = 'flex';
     }
 
     function closeConfirmationModal() {
@@ -307,8 +301,7 @@
         targetedFormId = null;
     }
 
-    // Live search table data filter logic
-    function filterUsersTable() {
+         function filterUsersTable() {
         const query = document.getElementById('userSearchInput').value.toLowerCase();
         const status = document.getElementById('userStatusFilter').value;
         document.querySelectorAll('.user-row').forEach(row => {

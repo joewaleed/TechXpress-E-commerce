@@ -34,8 +34,7 @@ namespace Lamasat.Infrastructure.Services {
                 using var stream = file.OpenReadStream();
                 var uploadParams = new ImageUploadParams {
                     File = new FileDescription(file.FileName, stream),
-                    // This tells Cloudinary to automatically crop and focus on the product
-                    Transformation = new Transformation().Height(500).Width(500).Crop("fill")
+                                         Transformation = new Transformation().Height(500).Width(500).Crop("fill")
                 };
 
                 uploadResult = await _cloudinary.UploadAsync(uploadParams);

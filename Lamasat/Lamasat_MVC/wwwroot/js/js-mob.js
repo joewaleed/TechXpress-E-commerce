@@ -1,5 +1,4 @@
-  // ==================== PRODUCTS DATA ====================
-    const products = [
+       const products = [
         {
             id: 1,
             name: "Terracotta Vase",
@@ -84,8 +83,7 @@
     let wishlist = [];
     let isLoginMode = true;
 
-    // ==================== RENDER PRODUCTS ====================
-    function renderProducts() {
+         function renderProducts() {
         const grid = document.getElementById('productsGrid');
         grid.innerHTML = products.map(p => {
             const isLiked = wishlist.includes(p.id);
@@ -121,15 +119,13 @@
             </div>`;
         }).join('');
 
-        // ✅ إضافة حدث الضغط على كل كروت المنتجات بعد ما تترسم
-        addProductClickEvents();
+                 addProductClickEvents();
     }
 
     function addProductClickEvents() {
         document.querySelectorAll('.product-card').forEach(card => {
             card.addEventListener('click', function(e) {
-                // لو المستخدم داس على زرار (Add to Cart أو Wishlist)، منعملش انتقال
-                if (e.target.tagName === 'BUTTON') return;
+                                 if (e.target.tagName === 'BUTTON') return;
                 
                 const productId = parseInt(this.dataset.id);
                 if (productId === 5) {
@@ -146,8 +142,7 @@
         return '★★★☆☆';
     }
 
-    // ==================== CART FUNCTIONS ====================
-    function addToCart(event, productId) {
+         function addToCart(event, productId) {
         event.stopPropagation();
         const product = products.find(p => p.id === productId);
         if (!product) return;
@@ -236,8 +231,7 @@
         checkoutBtn.style.display = 'block';
     }
 
-    // ==================== WISHLIST FUNCTIONS ====================
-    function toggleWishlist(event, productId) {
+         function toggleWishlist(event, productId) {
         event.stopPropagation();
         const index = wishlist.indexOf(productId);
         const product = products.find(p => p.id === productId);
@@ -303,8 +297,7 @@
         }
     }
 
-    // ==================== SEARCH FUNCTIONS ====================
-    function openSearch() {
+         function openSearch() {
         document.getElementById('searchOverlay').classList.add('active');
         document.getElementById('searchInput').focus();
         document.getElementById('searchInput').value = '';
@@ -352,8 +345,7 @@
         `).join('');
     }
 
-    // ==================== AUTH FUNCTIONS ====================
-    function openAuth() {
+         function openAuth() {
         document.getElementById('authOverlay').classList.add('active');
         resetAuthForm();
     }
@@ -395,8 +387,7 @@
         closeAuth();
     }
 
-    // ==================== TOAST ====================
-    function showToast(message) {
+         function showToast(message) {
         const container = document.getElementById('toastContainer');
         const toast = document.createElement('div');
         toast.className = 'toast';
@@ -411,8 +402,7 @@
         }, 2500);
     }
 
-    // ==================== MOBILE MENU ====================
-    const hamburger = document.getElementById('hamburger');
+         const hamburger = document.getElementById('hamburger');
     const navLinks = document.getElementById('navLinks');
     
     hamburger.addEventListener('click', () => {
@@ -472,8 +462,7 @@
         }
     });
 
-    // Initialize
-    renderProducts();
+         renderProducts();
     updateBadges();
 
     console.log('✨ Lamsat - Authentic Egyptian Crafts ✨');

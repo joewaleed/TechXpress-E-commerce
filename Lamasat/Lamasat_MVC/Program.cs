@@ -26,10 +26,7 @@ namespace Lamasat_MVC
         {
             var builder = WebApplication.CreateBuilder(args);
 
-            // ========================================
-            // 1. Add services to the container
-            // ========================================
-
+                                       
             builder.Services.AddControllersWithViews()
              .AddViewLocalization()
              .AddDataAnnotationsLocalization(options => {
@@ -51,10 +48,7 @@ namespace Lamasat_MVC
                 options.RequestCultureProviders.Add(new CookieRequestCultureProvider());
             });
 
-            // ========================================
-            // 2. Session Configuration
-            // ========================================
-
+                                       
             builder.Services.AddDistributedMemoryCache();
             builder.Services.AddSession(options =>
             {
@@ -64,10 +58,7 @@ namespace Lamasat_MVC
                 options.Cookie.Name = "Lamasat.Session";
             });
 
-            // ========================================
-            // 3. CORS Configuration
-            // ========================================
-
+                                       
             builder.Services.AddCors(options =>
             {
                 options.AddPolicy("AllowAll",
@@ -79,17 +70,11 @@ namespace Lamasat_MVC
                     });
             });
 
-            // ========================================
-            // 4. Database Context
-            // ========================================
-
+                                       
             builder.Services.AddDbContext<AppDbContext>(options =>
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
-            // ========================================
-            // 5. Cookie Authentication (for MVC)
-            // ========================================
-
+                                       
             builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
                 .AddCookie(options =>
                 {
@@ -108,10 +93,7 @@ namespace Lamasat_MVC
             builder.Services.AddScoped<ISellerService, SellerService>();
             builder.Services.AddScoped<ICloudinaryService, CloudinaryService>();
 
-            // ========================================
-            // 6. JWT Configuration (Optional - for API)
-            // ========================================
-
+                                       
             var jwtSettings = builder.Configuration.GetSection("JwtSettings").Get<JwtSettings>();
             builder.Services.Configure<JwtSettings>(builder.Configuration.GetSection("JwtSettings"));
 
@@ -138,10 +120,7 @@ namespace Lamasat_MVC
                     });
             }
 
-            // ========================================
-            // 7. Authorization Policies
-            // ========================================
-
+                                       
             builder.Services.AddAuthorization(options =>
             {
                 options.AddPolicy("AdminOnly", policy => policy.RequireRole("Admin"));
@@ -149,10 +128,7 @@ namespace Lamasat_MVC
                 options.AddPolicy("BuyerOnly", policy => policy.RequireRole("Buyer", "Admin"));
             });
 
-            // ========================================
-            // 8. Register Repositories
-            // ========================================
-
+                                       
             builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
             builder.Services.AddScoped<IProductRepository, ProductRepository>();
             builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
@@ -163,16 +139,10 @@ namespace Lamasat_MVC
             builder.Services.AddScoped<ISellerRepository, SellerRepository>();
             builder.Services.AddScoped<IWithdrawalRepository, WithdrawalRepository>();
 
-            // ========================================
-            // 9. AutoMapper
-            // ========================================
-
+                                       
             builder.Services.AddAutoMapper(cfg => { }, typeof(Lamasat.Application.Mappings.MappingProfile).Assembly);
 
-            // ========================================
-            // 10. Register Services
-            // ========================================
-
+                                       
             builder.Services.AddScoped<IProductService, ProductService>();
             builder.Services.AddScoped<ICategoryService, CategoryService>();
             builder.Services.AddScoped<IOrderService, OrderService>();
@@ -183,22 +153,13 @@ namespace Lamasat_MVC
             builder.Services.AddScoped<IJwtService, JwtService>();
             builder.Services.AddScoped<IAuthService, AuthService>();
 
-            // ========================================
-            // 11. Password Hasher
-            // ========================================
-
+                                       
             builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
 
-            // ========================================
-            // 12. HttpContext Accessor
-            // ========================================
-
+                                       
             builder.Services.AddHttpContextAccessor();
 
-            // ========================================
-            // 13. Swagger/OpenAPI (Optional - for API documentation)
-            // ========================================
-
+                                       
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen(c =>
             {
@@ -240,16 +201,10 @@ namespace Lamasat_MVC
                 });
             });
 
-            // ========================================
-            // 14. Build the app
-            // ========================================
-
+                                       
             var app = builder.Build();
 
-            // ========================================
-            // 15. Configure the HTTP request pipeline
-            // ========================================
-
+                                       
             if (app.Environment.IsDevelopment())
             {
                 app.UseSwagger();
@@ -271,38 +226,23 @@ namespace Lamasat_MVC
 
             app.UseRequestLocalization();
 
-            // ========================================
-            // 16. Session - Important order!
-            // ========================================
-
+                                       
             app.UseSession();
 
-            // ========================================
-            // 17. CORS
-            // ========================================
-
+                                       
             app.UseCors("AllowAll");
 
-            // ========================================
-            // 18. Authentication & Authorization
-            // ========================================
-
+                                       
             app.UseAuthentication();
             app.UseAuthorization();
 
-            // ========================================
-            // 19. Map endpoints
-            // ========================================
-
+                                       
             app.MapControllerRoute(
                 name: "default",
                 pattern: "{controller=Home}/{action=Index}/{id?}")
                 .WithStaticAssets();
 
-            // ========================================
-            // 20. Run the app
-            // ========================================
-
+                                       
             app.Run();
         }
     }

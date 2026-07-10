@@ -1068,8 +1068,7 @@
                 }
             }
 
-                        // Tab Switching Infrastructure System Engine
-            function switchTab(targetTab) {
+                                     function switchTab(targetTab) {
                 const dashPanel = document.getElementById("dashboardPanel");
                 const prodPanel = document.getElementById("productsPanel");
                 const navDash = document.getElementById("nav-dashboard");
@@ -1088,8 +1087,7 @@
                 }
             }
 
-            // Open and hydrate the Update Item Modal
-            function openUpdateModal(product) {
+                         function openUpdateModal(product) {
                 document.getElementById("editProductId").value = product.id;
                 document.getElementById("editTitle").value = product.title;
                 document.getElementById("editDescription").value = product.desc;
@@ -1098,15 +1096,13 @@
                 document.getElementById("editStock").value = product.stock;
                 document.getElementById("editCategoryId").value = product.categoryId;
 
-                // Status Selection Checkboxes Engine
-                if(product.isActive) {
+                                 if(product.isActive) {
                     document.getElementById("editStatusActive").checked = true;
                 } else {
                     document.getElementById("editStatusHidden").checked = true;
                 }
 
-                // Role conditional display implementation matching view state
-                const artisanGroup = document.getElementById("editArtisanFieldGroup");
+                                 const artisanGroup = document.getElementById("editArtisanFieldGroup");
                 if(artisanGroup && product.artisanName) {
                     artisanGroup.style.display = "block";
                     document.getElementById("editArtisanName").value = product.artisanName;
@@ -1114,19 +1110,16 @@
                     artisanGroup.style.display = "none";
                 }
 
-                // Compute preview bounds tracking dynamically
-                calculateDiscountPreview();
+                                 calculateDiscountPreview();
 
-                // Show the overlay window element seamlessly
-                document.getElementById("updateProductModal").style.display = "flex";
+                                 document.getElementById("updateProductModal").style.display = "flex";
             }
 
             function closeUpdateModal() {
                 document.getElementById("updateProductModal").style.display = "none";
             }
 
-            // Live calculation tracking discount deductions visually inside the form fields
-            function calculateDiscountPreview() {
+                         function calculateDiscountPreview() {
                 const basePrice = parseFloat(document.getElementById("editPrice").value) || 0;
                 const discountAmount = parseFloat(document.getElementById("editDiscount").value) || 0;
                 const computedFinal = basePrice - discountAmount;

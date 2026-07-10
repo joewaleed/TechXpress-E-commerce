@@ -53,8 +53,7 @@ namespace Lamasat_MVC.Controllers {
                 RejectionReason = reason
             };
 
-            // 3. Now pass the Update DTO to the service
-            await _sellerService.UpdateSellerAsync(updateDto);
+                         await _sellerService.UpdateSellerAsync(updateDto);
 
             return RedirectToAction(nameof(Index));
         }
@@ -88,8 +87,7 @@ namespace Lamasat_MVC.Controllers {
 
         [HttpPost]
         public async Task<IActionResult> ApproveSeller(int sellerId) {
-            // Fetches profile record, changes status tracker string to "Approved", and saves context
-            var success = await _sellerService.UpdateVerificationStatusAsync(sellerId, "Approved");
+                         var success = await _sellerService.UpdateVerificationStatusAsync(sellerId, "Approved");
             return Json(new { success = success });
         }
 

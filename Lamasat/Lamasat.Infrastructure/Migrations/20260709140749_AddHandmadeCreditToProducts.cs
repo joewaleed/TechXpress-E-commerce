@@ -4,11 +4,9 @@
 
 namespace Lamasat.Infrastructure.Migrations
 {
-    /// <inheritdoc />
-    public partial class AddHandmadeCreditToProducts : Migration
+         public partial class AddHandmadeCreditToProducts : Migration
     {
-        /// <inheritdoc />
-        protected override void Up(MigrationBuilder migrationBuilder)
+                 protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.AddColumn<string>(
                 name: "HandmadeCreditName",
@@ -17,8 +15,7 @@ namespace Lamasat.Infrastructure.Migrations
                 nullable: true);
         }
 
-        /// <inheritdoc />
-        protected override void Down(MigrationBuilder migrationBuilder)
+                 protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropColumn(
                 name: "HandmadeCreditName",

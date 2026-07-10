@@ -57,8 +57,7 @@
                                 <span class="stars">
                                     @{
                                         int fullStars = (int)Math.Floor(p.AverageRating);
-                                        // 💡 Fixed: Added 'm' suffix to 0.5 to declare it explicitly as a decimal type
-                                        bool halfStar = (p.AverageRating - fullStars) >= 0.5m;
+                                                                                 bool halfStar = (p.AverageRating - fullStars) >= 0.5m;
                                         int emptyStars = 5 - fullStars - (halfStar ? 1 : 0);
                                     }
                                     @Html.Raw(new string('★', fullStars))@(halfStar ? "½" : "")@Html.Raw(new string('☆', emptyStars))

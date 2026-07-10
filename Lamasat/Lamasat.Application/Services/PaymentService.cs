@@ -57,12 +57,10 @@ namespace Lamasat.Application.Services
             if (payment.Status != "Pending")
                 return false;
 
-            // Simulate payment processing
-            payment.Status = "Completed";
+                         payment.Status = "Completed";
             payment.TransactionDate = DateTime.UtcNow;
 
-            // Update order status
-            await _orderRepository.UpdateOrderStatusAsync(payment.OrderId, "Processing");
+                         await _orderRepository.UpdateOrderStatusAsync(payment.OrderId, "Processing");
 
             await _paymentRepository.SaveChangesAsync();
             return true;

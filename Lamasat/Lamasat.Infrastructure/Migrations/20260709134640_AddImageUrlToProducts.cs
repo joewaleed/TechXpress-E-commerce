@@ -4,11 +4,9 @@
 
 namespace Lamasat.Infrastructure.Migrations
 {
-    /// <inheritdoc />
-    public partial class AddImageUrlToProducts : Migration
+         public partial class AddImageUrlToProducts : Migration
     {
-        /// <inheritdoc />
-        protected override void Up(MigrationBuilder migrationBuilder)
+                 protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropColumn(
                 name: "Images",
@@ -22,8 +20,7 @@ namespace Lamasat.Infrastructure.Migrations
                 defaultValue: "");
         }
 
-        /// <inheritdoc />
-        protected override void Down(MigrationBuilder migrationBuilder)
+                 protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropColumn(
                 name: "ImageUrl",

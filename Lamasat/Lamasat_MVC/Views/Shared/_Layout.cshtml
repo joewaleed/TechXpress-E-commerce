@@ -4,8 +4,7 @@
 @inject IViewLocalizer Localizer
 @inject IOptions<RequestLocalizationOptions> LocOptions
 @{
-    // Retrieve the current request's culture details
-    var requestCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture;
+         var requestCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture;
     var currentCulture = requestCulture?.Culture.Name ?? "ar";
     var isRtl = currentCulture.StartsWith("ar", StringComparison.OrdinalIgnoreCase);
 

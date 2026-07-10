@@ -49,17 +49,14 @@ namespace Lamasat_MVC.Controllers
             var products = await _productService.GetProductsByCategoryAsync(id);
             var category = await _categoryService.GetCategoryByIdAsync(id);
 
-            // 1. Detect if the user is currently viewing the Arabic version of the site
             var isArabic = CultureInfo.CurrentCulture.TwoLetterISOLanguageName.Equals("ar", StringComparison.OrdinalIgnoreCase);
 
-            // 2. Fall back cleanly to the correct localized field string
             ViewBag.CategoryName = category != null
                 ? (isArabic ? category.NameAr : category.NameEn)
                 : "Category";
 
             ViewBag.CategoryId = id;
 
-            // Apply sorting (This logic remains perfect!)
             products = sortBy?.ToLower() switch {
                 "price" => ascending ? products.OrderBy(p => p.Price) : products.OrderByDescending(p => p.Price),
                 "name" => ascending ? products.OrderBy(p => p.Title) : products.OrderByDescending(p => p.Title),

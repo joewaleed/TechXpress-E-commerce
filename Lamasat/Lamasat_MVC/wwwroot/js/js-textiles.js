@@ -1,5 +1,4 @@
-     // ==================== PRODUCTS DATA ====================
-        const textilesProducts = [
+              const textilesProducts = [
             { id: 201, name: "Handwoven Wool Rug", price: 4200, rating: 4.8, reviews: 56, category: "rugs", emoji: "🟫", img: "https://i.postimg.cc/RhCSZK0d/download-(6).jpg" },
             { id: 202, name: "Bedouin Camel Saddle Rug", price: 5500, rating: 4.6, reviews: 15, category: "rugs", emoji: "🐪", img: "https://i.postimg.cc/KzvwKNnz/download-(10).jpg" },
             { id: 203, name: "Traditional Prayer Rug", price: 1600, rating: 5.0, reviews: 150, category: "rugs", emoji: "🕌", img: "https://i.postimg.cc/nc0yJNBJ/images-(4).jpg" },
@@ -14,14 +13,12 @@
             { id: 212, name: "Embroidered Cushion Cover", price: 550, rating: 4.8, reviews: 78, category: "embroidery", emoji: "🪡", img: "https://i.postimg.cc/YSmZQ9P6/images-(5).jpg" }
         ];
 
-        // ==================== STATE ====================
-        let currentFilter = 'all';
+                 let currentFilter = 'all';
         let cart = JSON.parse(localStorage.getItem('globalCart') || '[]');
         let wishlistIds = JSON.parse(localStorage.getItem('lamsat_wishlist') || '[]');
         let isLogin = true;
 
-        // ==================== SAVE FUNCTIONS ====================
-        function saveCart() {
+                 function saveCart() {
             localStorage.setItem('globalCart', JSON.stringify(cart));
             updateCartBadge();
         }
@@ -32,8 +29,7 @@
             renderWishlistItems();
         }
 
-        // ==================== RENDER PRODUCTS ====================
-        function renderProducts(filter = currentFilter) {
+                 function renderProducts(filter = currentFilter) {
             const filtered = filter === 'all' ? textilesProducts : textilesProducts.filter(p => p.category === filter);
             const grid = document.getElementById('productsGrid');
             if (!grid) return;
@@ -103,8 +99,7 @@
             renderProducts();
         }
 
-        // ==================== CART FUNCTIONS ====================
-        function addToCart(event, productId) {
+                 function addToCart(event, productId) {
             event.stopPropagation();
             const product = textilesProducts.find(p => p.id === productId);
             if (!product) return;
@@ -207,8 +202,7 @@
             toast('Item removed from cart');
         }
 
-        // ==================== WISHLIST FUNCTIONS ====================
-        function openWishlistModal() {
+                 function openWishlistModal() {
             renderWishlistItems();
             document.getElementById('wishlistOverlay').classList.add('active');
         }
@@ -263,8 +257,7 @@
             }
         }
 
-        // ==================== SEARCH FUNCTIONS ====================
-        function openSearch() {
+                 function openSearch() {
             document.getElementById('searchOverlay').classList.add('active');
             document.getElementById('searchInput').focus();
             document.getElementById('searchResults').innerHTML = '<p style="text-align:center;color:var(--text-muted);">Type to search...</p>';
@@ -293,8 +286,7 @@
             `).join('');
         }
 
-        // ==================== AUTH FUNCTIONS ====================
-        function openAuth() {
+                 function openAuth() {
             document.getElementById('authOverlay').classList.add('active');
             resetAuthForm();
         }
@@ -373,8 +365,7 @@
             return false;
         }
 
-        // ==================== TOAST ====================
-        function toast(msg) {
+                 function toast(msg) {
             const container = document.getElementById('toastContainer');
             if (!container) return;
             const t = document.createElement('div');
@@ -388,14 +379,12 @@
             }, 2500);
         }
 
-        // ==================== CLOSE MODALS ON OVERLAY CLICK ====================
-        document.querySelectorAll('.overlay').forEach(overlay => {
+                 document.querySelectorAll('.overlay').forEach(overlay => {
             overlay.addEventListener('click', function(e) {
                 if (e.target === this) this.classList.remove('active');
             });
         });
 
-        // ==================== INITIALIZE ====================
-        renderProducts();
+                 renderProducts();
         updateCartBadge();
         updateWishBadge();

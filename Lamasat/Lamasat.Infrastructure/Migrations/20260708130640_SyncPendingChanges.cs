@@ -5,11 +5,9 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 namespace Lamasat.Infrastructure.Migrations
 {
-    /// <inheritdoc />
-    public partial class SyncPendingChanges : Migration
+         public partial class SyncPendingChanges : Migration
     {
-        /// <inheritdoc />
-        protected override void Up(MigrationBuilder migrationBuilder)
+                 protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.CreateTable(
                 name: "Categories",
@@ -305,8 +303,7 @@ namespace Lamasat.Infrastructure.Migrations
                 column: "SellerID");
         }
 
-        /// <inheritdoc />
-        protected override void Down(MigrationBuilder migrationBuilder)
+                 protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
                 name: "OrderItems");

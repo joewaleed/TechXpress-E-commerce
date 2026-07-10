@@ -68,10 +68,8 @@ namespace Lamasat.Infrastructure.Repositories
                 query = query.Where(p => p.Price <= maxPrice.Value);
 
             if (inStock.HasValue)
-                query = query.Where(p => p.Stock > 0 == inStock.Value);  // Stock
-
-            // الترتيب
-            query = sortBy?.ToLower() switch
+                query = query.Where(p => p.Stock > 0 == inStock.Value);   
+                         query = sortBy?.ToLower() switch
             {
                 "price" => ascending ? query.OrderBy(p => p.Price) : query.OrderByDescending(p => p.Price),
                 "discount" => ascending ? query.OrderBy(p => p.Discount) : query.OrderByDescending(p => p.Discount),
@@ -128,11 +126,9 @@ namespace Lamasat.Infrastructure.Repositories
             if (product == null)
                 return false;
 
-            if (product.Stock + quantity < 0)  // Stock
-                return false;
+            if (product.Stock + quantity < 0)                   return false;
 
-            product.Stock += quantity;  // Stock
-            await _context.SaveChangesAsync();
+            product.Stock += quantity;               await _context.SaveChangesAsync();
             return true;
         }
 
@@ -161,8 +157,7 @@ namespace Lamasat.Infrastructure.Repositories
         public async Task<IEnumerable<Product>> GetProductsWithLowStockAsync(int threshold = 10)
         {
             return await _dbSet
-                .Where(p => p.IsActive && p.Stock <= threshold && p.Stock > 0)  // Stock
-                .Include(p => p.Seller)
+                .Where(p => p.IsActive && p.Stock <= threshold && p.Stock > 0)                   .Include(p => p.Seller)
                 .Include(p => p.Category)
                 .ToListAsync();
         }

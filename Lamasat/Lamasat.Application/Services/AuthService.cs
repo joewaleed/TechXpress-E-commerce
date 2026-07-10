@@ -37,19 +37,16 @@ namespace Lamasat.Application.Services
             if (user == null)
                 throw new Exception("Invalid email or password");
 
-            // Verify password (using SHA256 hash)
-            if (!VerifyPassword(loginDto.Password, user.Password))
+                         if (!VerifyPassword(loginDto.Password, user.Password))
                 throw new Exception("Invalid email or password");
 
             if (!user.IsActive)
                 throw new Exception("Account is deactivated");
 
-            // Generate tokens
-            var token = _jwtService.GenerateToken(user);
+                         var token = _jwtService.GenerateToken(user);
             var refreshToken = _jwtService.GenerateRefreshToken();
 
-            // Store refresh token
-            _refreshTokens[user.UserId] = refreshToken;
+                         _refreshTokens[user.UserId] = refreshToken;
 
             return new LoginResponseDto
             {
@@ -80,17 +77,14 @@ namespace Lamasat.Application.Services
             if (user == null)
                 throw new Exception("User not found");
 
-            // Validate refresh token
-            if (!_refreshTokens.TryGetValue(userId, out var storedRefreshToken) ||
+                         if (!_refreshTokens.TryGetValue(userId, out var storedRefreshToken) ||
                 storedRefreshToken != request.RefreshToken)
                 throw new Exception("Invalid refresh token");
 
-            // Generate new tokens
-            var newToken = _jwtService.GenerateToken(user);
+                         var newToken = _jwtService.GenerateToken(user);
             var newRefreshToken = _jwtService.GenerateRefreshToken();
 
-            // Update refresh token
-            _refreshTokens[userId] = newRefreshToken;
+                         _refreshTokens[userId] = newRefreshToken;
 
             return new LoginResponseDto
             {
@@ -115,8 +109,7 @@ namespace Lamasat.Application.Services
 
         public UserDto? GetCurrentUser()
         {
-            // This will be implemented with HttpContext
-            return null;
+                         return null;
         }
 
         #region Helper Methods

@@ -1,5 +1,4 @@
-  // Product data
-    const product = {
+       const product = {
         id: 1001,
         name: "Hand-Hammered Copper Lantern",
         price: 2900,
@@ -24,8 +23,7 @@
         if(el) el.classList.add('active'); 
     }
 
-    // ✅ ADD TO CART (يزيد الكمية)
-    function addToCart() {
+         function addToCart() {
         const existing = cart.find(i => i.name === product.name);
         if (existing) {
             existing.quantity = (existing.quantity || 1) + currentQty;
@@ -127,8 +125,7 @@
         toast('Item removed from cart');
     }
 
-    // ✅ WISHLIST
-    function openWishlistModal() { renderWishlistItems(); document.getElementById('wishlistOverlay').classList.add('active'); }
+         function openWishlistModal() { renderWishlistItems(); document.getElementById('wishlistOverlay').classList.add('active'); }
     function closeWishlistModal() { document.getElementById('wishlistOverlay').classList.remove('active'); }
 
     function renderWishlistItems() {
@@ -195,8 +192,7 @@
         }
     }
 
-    // ✅ SEARCH
-    function openSearch() { document.getElementById('searchOverlay').classList.add('active'); document.getElementById('searchInput').focus(); document.getElementById('searchResults').innerHTML = ''; }
+         function openSearch() { document.getElementById('searchOverlay').classList.add('active'); document.getElementById('searchInput').focus(); document.getElementById('searchResults').innerHTML = ''; }
     function closeSearch() { document.getElementById('searchOverlay').classList.remove('active'); }
     function doSearch() {
         let q = document.getElementById('searchInput').value.toLowerCase().trim();
@@ -225,14 +221,12 @@
         }
     });
 
-    // ✅ REVIEW
-    function openReview() { document.getElementById('reviewOverlay').classList.add('active'); }
+         function openReview() { document.getElementById('reviewOverlay').classList.add('active'); }
     function closeReview() { document.getElementById('reviewOverlay').classList.remove('active'); }
     function pickStar(n) { rating = n; document.getElementById('rvStars').value = n; document.querySelectorAll('#starPick span').forEach((s, i) => { s.textContent = i < n ? '★' : '☆'; s.className = i < n ? 'on' : ''; }); }
     function submitReview(e) { e.preventDefault(); let name = document.getElementById('rvName').value, title = document.getElementById('rvTitle').value, body = document.getElementById('rvBody').value; if (!rating) { toast('⚠️ Pick a star rating!'); return; } let circle = document.createElement('div'); circle.className = 'review-circle'; circle.innerHTML = `<div class="review-circle-avatar">${name[0].toUpperCase()}</div><div class="stars">${'★'.repeat(rating)}</div><p class="title">"${title}"</p><p class="body">${body}</p><p class="author">— ${name}</p>`; document.querySelector('.reviews-circles').appendChild(circle); toast('✅ Review posted!'); closeReview(); document.getElementById('reviewForm').reset(); rating = 0; document.querySelectorAll('#starPick span').forEach(s => { s.textContent = '☆'; s.className = ''; }); }
 
-    // ✅ AUTH
-    function openAuth() { document.getElementById('authOverlay').classList.add('active'); resetAuthForm(); }
+         function openAuth() { document.getElementById('authOverlay').classList.add('active'); resetAuthForm(); }
     function closeAuth() { document.getElementById('authOverlay').classList.remove('active'); }
     function toggleAuth() { isLogin = !isLogin; resetAuthForm(); }
     function resetAuthForm() { 
@@ -304,8 +298,7 @@
 
     document.querySelectorAll('.overlay').forEach(o => o.addEventListener('click', function(e) { if (e.target === this) this.classList.remove('active'); }));
     
-    // Initialize
-    updateCartBadge();
+         updateCartBadge();
     updateWishBadge();
     updateWishIcon();
     renderWishlistItems();

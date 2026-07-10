@@ -1,5 +1,4 @@
-   // ==================== DATA ====================
-    let vendorProducts = [];
+        let vendorProducts = [];
     let orders = [
         { id: "ORD-1001", customer: "Sarah Jenkins", product: "Terracotta Vase", amount: 450, date: "2024-05-01", status: "delivered" },
         { id: "ORD-1002", customer: "John Deer", product: "Lotus Earrings", amount: 1200, date: "2024-04-28", status: "shipped" },
@@ -9,8 +8,7 @@
         { id: "ORD-1006", customer: "Youssef Gamal", product: "Nubian Basket", amount: 600, date: "2024-05-03", status: "shipped" }
     ];
 
-    // Load products from localStorage
-    function loadVendorProducts() {
+         function loadVendorProducts() {
         const stored = localStorage.getItem('lamsat_products');
         if (stored) {
             vendorProducts = JSON.parse(stored);
@@ -27,14 +25,12 @@
         renderAllSections();
     }
 
-    // Save products to localStorage
-    function saveVendorProducts() {
+         function saveVendorProducts() {
         localStorage.setItem('lamsat_products', JSON.stringify(vendorProducts));
         localStorage.setItem('globalProducts', JSON.stringify(vendorProducts));
     }
 
-    // Add product
-    function addProduct() {
+         function addProduct() {
         let name = document.getElementById('productName').value;
         let price = parseFloat(document.getElementById('productPrice').value);
         let qty = parseInt(document.getElementById('productQty').value);
@@ -66,8 +62,7 @@
         document.getElementById('productImage').value = '';
     }
 
-    // Delete product
-    function deleteProduct(id) {
+         function deleteProduct(id) {
         if (confirm('Are you sure you want to delete this product?')) {
             vendorProducts = vendorProducts.filter(p => p.id !== id);
             saveVendorProducts();
@@ -76,8 +71,7 @@
         }
     }
 
-    // Update order status
-    function updateOrderStatus(orderId, newStatus) {
+         function updateOrderStatus(orderId, newStatus) {
         const order = orders.find(o => o.id === orderId);
         if (order) {
             order.status = newStatus;
@@ -86,17 +80,14 @@
         }
     }
 
-    // Get status badge class
-    function getStatusClass(status) {
+         function getStatusClass(status) {
         if (status === 'delivered') return 'status-delivered';
         if (status === 'shipped') return 'status-shipped';
         return 'status-pending';
     }
 
-    // Render Dashboard
-    function renderDashboard() {
-        // Recent Orders Table
-        const recentTable = document.querySelector('#recentOrdersTable tbody');
+         function renderDashboard() {
+                 const recentTable = document.querySelector('#recentOrdersTable tbody');
         const recentOrders = orders.slice(0, 4);
         recentTable.innerHTML = recentOrders.map(o => `
             <tr>
@@ -105,19 +96,16 @@
             </tr>
         `).join('');
 
-        // My Products Table
-        const productsTable = document.querySelector('#myProductsTable tbody');
+                 const productsTable = document.querySelector('#myProductsTable tbody');
         productsTable.innerHTML = vendorProducts.slice(0, 4).map(p => `
             <tr><td>${p.id}</td><td>${p.name}</td><td>EGP ${p.price}</td><td>${p.stock}</td></tr>
         `).join('');
 
-        // Update pending orders count
-        const pendingCount = orders.filter(o => o.status === 'pending').length;
+                 const pendingCount = orders.filter(o => o.status === 'pending').length;
         document.getElementById('pendingOrdersCount').innerText = pendingCount;
     }
 
-    // Render Products Section
-    function renderProductsSection() {
+         function renderProductsSection() {
         const table = document.querySelector('#allProductsTable tbody');
         table.innerHTML = vendorProducts.map(p => `
             <tr>
@@ -131,8 +119,7 @@
         `).join('');
     }
 
-    // Render Orders Section
-    function renderOrdersSection() {
+         function renderOrdersSection() {
         const table = document.querySelector('#allOrdersTable tbody');
         table.innerHTML = orders.map(o => `
             <tr>
@@ -149,16 +136,13 @@
         `).join('');
     }
 
-    // Render Analytics
-    function renderAnalytics() {
-        // Sales by category
-        const categorySales = {};
+         function renderAnalytics() {
+                 const categorySales = {};
         vendorProducts.forEach(p => {
             categorySales[p.category] = (categorySales[p.category] || 0) + p.price;
         });
 
-        // Sales chart (last 6 months mock data)
-        const ctx1 = document.getElementById('salesChart')?.getContext('2d');
+                 const ctx1 = document.getElementById('salesChart')?.getContext('2d');
         if (ctx1) {
             new Chart(ctx1, {
                 type: 'line',
@@ -170,8 +154,7 @@
             });
         }
 
-        // Category chart
-        const ctx2 = document.getElementById('categorySalesChart')?.getContext('2d');
+                 const ctx2 = document.getElementById('categorySalesChart')?.getContext('2d');
         if (ctx2) {
             new Chart(ctx2, {
                 type: 'doughnut',
@@ -183,19 +166,16 @@
             });
         }
 
-        // Insights
-        document.getElementById('totalOrdersValue').innerText = orders.length;
+                 document.getElementById('totalOrdersValue').innerText = orders.length;
         const totalSales = orders.reduce((sum, o) => sum + o.amount, 0);
         document.getElementById('avgOrderValue').innerText = `$${Math.round(totalSales / orders.length)}`;
-        // Find top product
-        const productCount = {};
+                 const productCount = {};
         orders.forEach(o => { productCount[o.product] = (productCount[o.product] || 0) + 1; });
         const topProduct = Object.keys(productCount).reduce((a, b) => productCount[a] > productCount[b] ? a : b, '');
         document.getElementById('topProductValue').innerText = topProduct;
     }
 
-    // Section switching
-    function showSection(section) {
+         function showSection(section) {
         document.querySelectorAll('.section').forEach(s => s.classList.remove('active-section'));
         document.getElementById(section + 'Section').classList.add('active-section');
         document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
@@ -213,8 +193,7 @@
         renderAnalytics();
     }
 
-    // Toast
-    function toast(msg) {
+         function toast(msg) {
         let t = document.createElement('div');
         t.className = 'toast';
         t.innerText = msg;
@@ -222,11 +201,9 @@
         setTimeout(() => t.remove(), 2500);
     }
 
-    // Sidebar toggle
-    document.getElementById('menuToggle').addEventListener('click', () => {
+         document.getElementById('menuToggle').addEventListener('click', () => {
         document.getElementById('sidebar').classList.toggle('open');
     });
 
-    // Initialize
-    loadVendorProducts();
+         loadVendorProducts();
     document.querySelector('.nav-item').classList.add('active');

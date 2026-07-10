@@ -53,8 +53,7 @@ namespace Lamasat_MVC.Controllers
                 TotalReviews = reviews.Count()
             };
 
-            // Check if user is seller
-            var seller = await _sellerService.GetSellerByUserIdAsync(userId.Value);
+                         var seller = await _sellerService.GetSellerByUserIdAsync(userId.Value);
             if (seller != null)
             {
                 viewModel.IsSeller = true;

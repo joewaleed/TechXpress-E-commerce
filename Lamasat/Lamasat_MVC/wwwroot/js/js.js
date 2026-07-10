@@ -69,10 +69,8 @@
         }
 
         function handleProductClick(id, title) {
-            // Dynamic matching based on database string properties
-            if (title.toLowerCase().includes("lantern") || title.toLowerCase().includes("brass")) {
-                window.location.href = '/Shop/Details/' + id; // Standard MVC details routing pattern
-            } else if (title.toLowerCase().includes("earrings") || title.toLowerCase().includes("jewelry")) {
+                         if (title.toLowerCase().includes("lantern") || title.toLowerCase().includes("brass")) {
+                window.location.href = '/Shop/Details/' + id;              } else if (title.toLowerCase().includes("earrings") || title.toLowerCase().includes("jewelry")) {
                 window.location.href = '/Shop/Details/' + id;
             } else if (title.toLowerCase().includes("vase")) {
                 window.location.href = '/Shop/Index';

@@ -63,13 +63,11 @@ namespace Lamasat.Application.Services
 
         public async Task<SellerDto> CreateSellerAsync(CreateSellerDto createDto)
         {
-            // Check if user exists
-            var user = await _userRepository.GetByIdAsync(createDto.UserId);
+                         var user = await _userRepository.GetByIdAsync(createDto.UserId);
             if (user == null)
                 throw new Exception($"User with ID {createDto.UserId} not found");
 
-            // Check if user already has a seller account
-            var existingSeller = await _sellerRepository.GetSellerByUserIdAsync(createDto.UserId);
+                         var existingSeller = await _sellerRepository.GetSellerByUserIdAsync(createDto.UserId);
             if (existingSeller != null)
                 throw new Exception("User already has a seller account");
 
@@ -124,8 +122,7 @@ namespace Lamasat.Application.Services
             if (seller == null)
                 return false;
 
-            // Check if seller has pending orders
-            var hasPendingOrders = await _sellerRepository.HasPendingOrdersAsync(sellerId);
+                         var hasPendingOrders = await _sellerRepository.HasPendingOrdersAsync(sellerId);
             if (hasPendingOrders)
                 return false;
 
@@ -176,8 +173,7 @@ namespace Lamasat.Application.Services
             withdrawal.Status = status;
             withdrawal.ProcessedAt = DateTime.UtcNow;
 
-            // If approved, deduct from seller balance
-            if (status == "Approved")
+                         if (status == "Approved")
             {
                 var seller = await _sellerRepository.GetByIdAsync(withdrawal.SellerId);
                 if (seller != null)
@@ -203,8 +199,7 @@ namespace Lamasat.Application.Services
         }
 
         public async Task<IEnumerable<SellerDto>> GetPendingSellersAsync() {
-            // Implementation matching your repository
-            var sellers = await _sellerRepository.GetPendingVerificationSellersAsync();
+                         var sellers = await _sellerRepository.GetPendingVerificationSellersAsync();
             return _mapper.Map<IEnumerable<SellerDto>>(sellers);
         }
 

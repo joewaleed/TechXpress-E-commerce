@@ -45,13 +45,11 @@ namespace Lamasat.Application.Services
 
         public async Task<ReviewDto> CreateReviewAsync(CreateReviewDto createDto)
         {
-            // Check if product exists
-            var product = await _productRepository.GetByIdAsync(createDto.ProductId);
+                         var product = await _productRepository.GetByIdAsync(createDto.ProductId);
             if (product == null)
                 throw new Exception($"Product with ID {createDto.ProductId} not found");
 
-            // Check if user already reviewed this product
-            if (await _reviewRepository.HasUserReviewedProductAsync(createDto.UserId, createDto.ProductId))
+                         if (await _reviewRepository.HasUserReviewedProductAsync(createDto.UserId, createDto.ProductId))
                 throw new Exception("You have already reviewed this product");
 
             var review = _mapper.Map<Review>(createDto);

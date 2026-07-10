@@ -6,8 +6,7 @@
         { id: 104, name: "Small Copper Trinket Box", price: 900, tag: "Gift wrapped", emoji: "🎁", img: "https://i.postimg.cc/tgKmd9dk/Screenshot-2026-04-23-234226.png" }
     ];
 
-    // ✅ استخدام globalCart نفس باقي الصفحات
-    let cart = JSON.parse(localStorage.getItem('globalCart') || '[]');
+         let cart = JSON.parse(localStorage.getItem('globalCart') || '[]');
     let wishlistIds = JSON.parse(localStorage.getItem('lamsat_wishlist') || '[]');
     let isLogin = true;
     let currentTab = 'products';
@@ -308,12 +307,10 @@
 
     document.querySelectorAll('.overlay').forEach(o => o.addEventListener('click', function(e) { if (e.target === this) this.classList.remove('active'); }));
     
-    // Initialize
-    renderProducts();
+         renderProducts();
     updateCartBadge();
     updateWishBadge();
     
-    // Set initial tab display
-    document.getElementById('productsTab').style.display = 'block';
+         document.getElementById('productsTab').style.display = 'block';
     document.getElementById('reviewsTab').style.display = 'none';
     document.getElementById('aboutTab').style.display = 'none';

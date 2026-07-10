@@ -75,8 +75,7 @@ namespace Lamasat_MVC.Controllers
             {
                 var order = await _orderService.CreateOrderAsync(createOrderDto);
 
-                // Clear cart
-                SaveCartToSession(new CartViewModel());
+                                 SaveCartToSession(new CartViewModel());
 
                 TempData["Success"] = $"Order #{order.OrderId} placed successfully!";
                 return RedirectToAction("Details", "Order", new { id = order.OrderId });

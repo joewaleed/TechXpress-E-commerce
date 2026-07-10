@@ -116,8 +116,7 @@ function addToCart(event, productId) {
     toast(`✅ ${product.Title} added to cart!`);
     renderProducts();
 
-    // 💡 FIXED: Safely wrapped the text feedback animation inside the actual click handler context!
-    const btn = event.currentTarget || event.target;
+         const btn = event.currentTarget || event.target;
     if (btn && btn.tagName === 'BUTTON') {
         const originalText = btn.textContent;
         btn.textContent = '✓';
@@ -214,8 +213,7 @@ function renderWishlistItems() {
         container.innerHTML = '<div style="text-align:center;padding:40px;">Wishlist is empty</div>';
         return;
     }
-    // 💡 FIXED: Changed p.ImageUrl to p.Images to match your entity property structure perfectly!
-    container.innerHTML = wp.map(p => `
+         container.innerHTML = wp.map(p => `
         <div class="wishlist-item">
             <div class="wishlist-item-img">
                 ${p.Images ? `<img src="${p.Images}" onerror="this.style.display='none';this.parentElement.innerHTML='🏺';">` : `<span>🏺</span>`}
@@ -291,8 +289,7 @@ function toast(msg) {
     }, 2500);
 }
 
-// Global initialization bindings logic setup safely
-document.addEventListener('DOMContentLoaded', () => {
+ document.addEventListener('DOMContentLoaded', () => {
     renderProducts('all');
     updateCartBadge();
     updateWishBadge();

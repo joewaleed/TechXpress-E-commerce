@@ -1,9 +1,7 @@
      let cart = JSON.parse(localStorage.getItem('globalCart')) || [];
 
-        // قاعدة بيانات شاملة لكل المنتجات (جولاري + بوتري + غيره)
-        const defaultProducts = [
-            // جولاري
-            { id: 1, name: "Ancient Egyptian Earrings", price: 1780, emoji: "💎", image: "https://i.postimg.cc/nVgfRtHd/Screenshot-2026-04-23-233713.png" },
+                 const defaultProducts = [
+                         { id: 1, name: "Ancient Egyptian Earrings", price: 1780, emoji: "💎", image: "https://i.postimg.cc/nVgfRtHd/Screenshot-2026-04-23-233713.png" },
             { id: 2, name: "Lotus Drop Earrings", price: 1200, emoji: "💎", image: "https://i.postimg.cc/28x3QjWw/download.jpg" },
             { id: 3, name: "Gold Cartouche Pendant", price: 2400, emoji: "🏅", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQMSZYEn48Sc9_Uz68gasssSSPJLnx0XeCrqw&s" },
             { id: 4, name: "Turquoise Ankh Necklace", price: 3200, emoji: "📿", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTAxUo-5Cc25pjEO5_euxW_XeY7UNmgy4ajRw&s" },
@@ -13,8 +11,7 @@
             { id: 8, name: "Blue Lotus Choker", price: 2100, emoji: "🔷", image: "https://i.postimg.cc/7ZWBLkK6/download-(3).jpg" },
             { id: 9, name: "Silver Pharaoh Cuff", price: 2800, emoji: "🪬", image: "https://i.postimg.cc/9M3JGB3b/download-(4).jpg" },
             { id: 10, name: "Emerald Necklace Set", price: 4500, emoji: "💚", image: "https://i.postimg.cc/zDF0gWxk/download-(5).jpg" },
-            // بوتري / شوب
-            { id: 11, name: "Terracotta Vase", price: 850, emoji: "🏺", image: "https://images.unsplash.com/photo-1612196808214-b8e1d6145a8c?w=400&h=400&fit=crop" },
+                         { id: 11, name: "Terracotta Vase", price: 850, emoji: "🏺", image: "https://images.unsplash.com/photo-1612196808214-b8e1d6145a8c?w=400&h=400&fit=crop" },
             { id: 12, name: "Lotus Pendant", price: 1200, emoji: "💎", image: "https://i.postimg.cc/SxJpxt11/Gemini-Generated-Image-60pvn60pvn60pvn6.png" },
             { id: 13, name: "Embroidered Textile", price: 450, emoji: "🧵", image: "https://i.postimg.cc/LXrDKDQL/Screenshot-2026-04-23-222219.png" },
             { id: 14, name: "Brass Lantern", price: 850, emoji: "🏮", image: "https://i.postimg.cc/qvzfqT3s/Gemini-Generated-Image-i4xnzvi4xnzvi4xn.png" },
@@ -46,8 +43,7 @@
             let itemsHtml = '';
 
             cart.forEach((item, index) => {
-                // البحث عن المنتج بالاسم أولاً، ثم بالـ id
-                let product = defaultProducts.find(p => p.name === item.name);
+                                 let product = defaultProducts.find(p => p.name === item.name);
                 if (!product && item.id) {
                     product = defaultProducts.find(p => p.id === item.id);
                 }
@@ -63,8 +59,7 @@
                 const itemTotal = product.price * qty;
                 subtotal += itemTotal;
 
-                // تحديد مصدر الصورة (من product أو من item نفسه)
-                const imgSrc = product.image || item.image || '';
+                                 const imgSrc = product.image || item.image || '';
                 const emojiChar = product.emoji || item.emoji || '🏺';
 
                 itemsHtml += `

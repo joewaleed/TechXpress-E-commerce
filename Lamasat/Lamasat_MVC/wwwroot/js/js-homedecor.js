@@ -1,5 +1,4 @@
-  // ✅ تم تعديل الـ IDs عشان تكون فريدة ومتتعارضش مع الجولاري (1001 وطالع)
-    const decorProducts = [
+       const decorProducts = [
         { id: 1001, name: "Handcrafted Coffee Table", price: 4500, rating: 5.0, reviews: 15, category: "woodwork", emoji: "🪵", img: "https://i.postimg.cc/L4y2RdDY/Screenshot-2026-04-26-001810.png" },
         { id: 1002, name: "Wooden Wall Art Panel", price: 2100, rating: 4.9, reviews: 67, category: "woodwork", emoji: "🖼️", img: "https://i.postimg.cc/ncCZhdSW/Screenshot-2026-04-26-001711.png" },
         { id: 1003, name: "Olive Wood Cutting Board", price: 800, rating: 4.7, reviews: 89, category: "woodwork", emoji: "🔪", img: "https://i.postimg.cc/7Zzkg5kC/Screenshot-2026-04-26-001222.png" },
@@ -17,18 +16,15 @@
         { id: 1015, name: "Silver Platter", price: 1500, rating: 4.8, reviews: 23, category: "accessories", emoji: "🍽️", img: "https://i.postimg.cc/Rh0mfGSN/Screenshot-2026-04-26-001850.png" }
     ];
 
-    // ==================== STATE ====================
-    let currentFilter = 'all';
+         let currentFilter = 'all';
     let cart = JSON.parse(localStorage.getItem('globalCart') || '[]');
     let wishlistIds = JSON.parse(localStorage.getItem('lamsat_wishlist') || '[]');
     let isLogin = true;
 
-    // ==================== SAVE FUNCTIONS ====================
-    function saveCart() { localStorage.setItem('globalCart', JSON.stringify(cart)); updateCartBadge(); }
+         function saveCart() { localStorage.setItem('globalCart', JSON.stringify(cart)); updateCartBadge(); }
     function saveWishlist() { localStorage.setItem('lamsat_wishlist', JSON.stringify(wishlistIds)); updateWishBadge(); renderWishlistItems(); }
 
-    // ==================== RENDER PRODUCTS ====================
-    function renderProducts(filter = currentFilter) {
+         function renderProducts(filter = currentFilter) {
         const filtered = filter === 'all' ? decorProducts : decorProducts.filter(p => p.category === filter);
         document.getElementById('productsGrid').innerHTML = filtered.map(p => {
             const cartItem = cart.find(i => i.name === p.name);
@@ -84,8 +80,7 @@
         renderProducts();
     }
 
-    // ==================== CART FUNCTIONS ====================
-    function addToCart(event, productId) {
+         function addToCart(event, productId) {
         event.stopPropagation();
         const product = decorProducts.find(p => p.id === productId);
         if (!product) return;
@@ -190,8 +185,7 @@
         toast('Item removed from cart');
     }
 
-    // ==================== WISHLIST FUNCTIONS ====================
-    function openWishlistModal() { renderWishlistItems(); document.getElementById('wishlistOverlay').classList.add('active'); }
+         function openWishlistModal() { renderWishlistItems(); document.getElementById('wishlistOverlay').classList.add('active'); }
     function closeWishlistModal() { document.getElementById('wishlistOverlay').classList.remove('active'); }
 
     function renderWishlistItems() {
@@ -238,8 +232,7 @@
         }
     }
 
-    // ==================== SEARCH FUNCTIONS ====================
-    function openSearch() {
+         function openSearch() {
         document.getElementById('searchOverlay').classList.add('active');
         document.getElementById('searchInput').focus();
         document.getElementById('searchResults').innerHTML = '<p style="text-align:center;color:var(--text-muted);">Type to search...</p>';
@@ -254,8 +247,7 @@
         r.innerHTML = found.map(p => `<p style="padding:8px;cursor:pointer;border-radius:8px;margin:4px 0;background:var(--bg-cream);" onclick="closeSearch();addToCart(event, ${p.id})">🔍 ${p.name} - EGP ${p.price.toLocaleString()} <span style="color:var(--primary);">➕ Add</span></p>`).join('');
     }
 
-    // ==================== AUTH FUNCTIONS ====================
-    function openAuth() { document.getElementById('authOverlay').classList.add('active'); isLogin = true; updateAuthUI(); }
+         function openAuth() { document.getElementById('authOverlay').classList.add('active'); isLogin = true; updateAuthUI(); }
     function closeAuth() { document.getElementById('authOverlay').classList.remove('active'); }
     function toggleAuth() { isLogin = !isLogin; updateAuthUI(); }
     function updateAuthUI() {
@@ -299,8 +291,7 @@
         return false;
     }
 
-    // ==================== TOAST ====================
-    function toast(msg) {
+         function toast(msg) {
         const container = document.getElementById('toastContainer');
         if (!container) return;
         const t = document.createElement('div');
@@ -314,10 +305,8 @@
         }, 2500);
     }
 
-    // ==================== CLOSE MODALS ON OVERLAY CLICK ====================
-    document.querySelectorAll('.overlay').forEach(o => o.addEventListener('click', function(e) { if (e.target === this) this.classList.remove('active'); }));
+         document.querySelectorAll('.overlay').forEach(o => o.addEventListener('click', function(e) { if (e.target === this) this.classList.remove('active'); }));
 
-    // ==================== INITIALIZE ====================
-    renderProducts();
+         renderProducts();
     updateCartBadge();
     updateWishBadge();

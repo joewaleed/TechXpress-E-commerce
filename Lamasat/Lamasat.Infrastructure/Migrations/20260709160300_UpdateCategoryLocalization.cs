@@ -4,11 +4,9 @@
 
 namespace Lamasat.Infrastructure.Migrations
 {
-    /// <inheritdoc />
-    public partial class UpdateCategoryLocalization : Migration
+         public partial class UpdateCategoryLocalization : Migration
     {
-        /// <inheritdoc />
-        protected override void Up(MigrationBuilder migrationBuilder)
+                 protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.RenameColumn(
                 name: "CategoryName",
@@ -30,8 +28,7 @@ namespace Lamasat.Infrastructure.Migrations
                 unique: true);
         }
 
-        /// <inheritdoc />
-        protected override void Down(MigrationBuilder migrationBuilder)
+                 protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropIndex(
                 name: "UQ__Categori__8517B2E0D1D8B3A6",

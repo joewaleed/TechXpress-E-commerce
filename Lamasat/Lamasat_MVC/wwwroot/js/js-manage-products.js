@@ -1,5 +1,4 @@
-   // Default products
-    let products = [
+        let products = [
         { id: 1, name: "Terracotta Vase", category: "pottery", price: 450, originalPrice: 550, rating: 4.8, reviews: 120, origin: "Upper Egypt", image: "https://images.unsplash.com/photo-1612196808214-b8e1d6145a8c?w=400&h=400&fit=crop", onSale: true },
         { id: 2, name: "Lotus Earrings", category: "jewelry", price: 1200, originalPrice: null, rating: 4.9, reviews: 85, origin: "Cairo", image: "https://images.unsplash.com/photo-1630019852942-f89202989a59?w=400&h=400&fit=crop", onSale: false },
         { id: 3, name: "Fayoum Portrait", category: "decor", price: 3500, originalPrice: null, rating: 5.0, reviews: 30, origin: "Fayoum", image: "https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=400&h=400&fit=crop", onSale: false },
@@ -8,8 +7,7 @@
         { id: 6, name: "Handwoven Rug", category: "textiles", price: 2800, originalPrice: null, rating: 4.6, reviews: 42, origin: "Siwa Oasis", image: "https://images.unsplash.com/photo-1600166898405-da9535204843?w=400&h=400&fit=crop", onSale: false }
     ];
 
-    // Load from localStorage
-    function loadProducts() {
+         function loadProducts() {
         const stored = localStorage.getItem('lamsat_products');
         if (stored) {
             products = JSON.parse(stored);
@@ -99,15 +97,13 @@
         const onSale = document.getElementById('prodOnSale').value === 'true';
 
         if (id) {
-            // Edit
-            const index = products.findIndex(p => p.id == id);
+                         const index = products.findIndex(p => p.id == id);
             if (index !== -1) {
                 products[index] = { ...products[index], name, category, price, originalPrice, rating, reviews, origin, image, onSale };
             }
             toast('✅ Product updated successfully!');
         } else {
-            // Add new
-            const newId = products.length > 0 ? Math.max(...products.map(p => p.id)) + 1 : 7;
+                         const newId = products.length > 0 ? Math.max(...products.map(p => p.id)) + 1 : 7;
             products.push({ id: newId, name, category, price, originalPrice, rating, reviews, origin, image, onSale });
             toast('✅ New product added!');
         }

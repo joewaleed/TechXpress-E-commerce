@@ -53,8 +53,7 @@ namespace Lamasat_MVC.Controllers
                     return View(model);
                 }
 
-                // 3. Complete authentication if active
-                await SignInUserAsync(response.User, response.Token);
+                                 await SignInUserAsync(response.User, response.Token);
 
                 TempData["Success"] = $"Welcome back, {response.User.FirstName}!";
 
@@ -96,8 +95,7 @@ namespace Lamasat_MVC.Controllers
                 };
                 var user = await _authService.RegisterAsync(registerDto);
 
-                // 3. Sign the user session in cleanly
-                await SignInUserAsync(user, null);
+                                 await SignInUserAsync(user, null);
 
                 TempData["Success"] = "Registration successful! Welcome to Lamasat!";
                 return RedirectToAction("Index", "Home");
