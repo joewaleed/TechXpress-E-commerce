@@ -198,4 +198,10 @@
   <data name="UploadImagePlaceholder" xml:space="preserve">
     <value>اضغط أو اسحب الصورة هنا لرفعها</value>
   </data>
+  <data name="ArchiveButton" xml:space="preserve">
+    <value>أرشفة</value>
+  </data>
+  <data name="ConfirmArchive" xml:space="preserve">
+    <value>هل أنت متأكد؟</value>
+  </data>
 </root>

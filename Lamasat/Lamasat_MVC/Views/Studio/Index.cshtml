@@ -59,7 +59,16 @@
                 background: #fafafa;
             }
 
-            /* Alert Box Custom Styling */
+            .studio-select-dropdown {
+                width: 100%;
+                padding: 10px;
+                border: 1px solid #ddd;
+                border-radius: 4px;
+                font-family: 'Montserrat', sans-serif;
+                font-size: 0.9rem;
+                background-color: #fff;
+            }
+
             .studio-alert {
                 position: relative;
                 padding: 15px 45px 15px 20px;
@@ -74,10 +83,20 @@
                 transition: opacity 0.4s ease, transform 0.4s ease;
             }
 
+                .studio-alert i {
+                    font-size: 1.1rem;
+                }
+
             .studio-alert-success {
                 background-color: #f0fdf4;
                 border: 1px solid #bbf7d0;
                 color: #166534;
+            }
+
+            .studio-alert-danger {
+                background-color: #fdf2f2;
+                border: 1px solid #f8b4b4;
+                color: #9b1c1c;
             }
 
             .close-alert-btn {
@@ -99,22 +118,6 @@
                     opacity: 1;
                 }
 
-            .studio-alert-danger {
-                background-color: #fdf2f2;
-                border: 1px solid #f8b4b4;
-                color: #9b1c1c;
-            }
-
-            .studio-alert i {
-                font-size: 1.1rem;
-            }
-
-            .studio-nav-item {
-                cursor: pointer;
-                transition: background 0.2s ease, color 0.2s ease;
-            }
-
-            /* CRUD Table Core Typography & Spacing Components */
             .catalog-count-badge {
                 background: #8a8279;
                 color: #fff;
@@ -160,7 +163,11 @@
                     background-color: #fcfcfb;
                 }
 
-            /* Image Elements */
+            .studio-nav-item {
+                cursor: pointer;
+                transition: background 0.2s ease, color 0.2s ease;
+            }
+
             .table-thumbnail {
                 width: 50px;
                 height: 50px;
@@ -170,7 +177,6 @@
                 background: #f9f9f9;
             }
 
-            /* Details & Pills Layouts */
             .p-title {
                 font-weight: 600;
                 color: #222;
@@ -202,7 +208,6 @@
                 font-weight: 500;
             }
 
-            /* Prices Engine & Discounts UI */
             .original-price-slashed {
                 text-decoration: line-through;
                 color: #a3a3a3;
@@ -227,7 +232,6 @@
                 border-radius: 3px;
             }
 
-            /* Stock Levels Indicators */
             .stock-indicator {
                 font-weight: 600;
                 font-size: 0.82rem;
@@ -241,10 +245,8 @@
                 color: #dc2626;
                 padding-left: 2px;
                 position: relative;
-                animation: flash-alert 2s infinite alternate;
             }
 
-            /* Status Toggle Indicators */
             .status-toggle-pill {
                 display: inline-block;
                 padding: 3px 8px;
@@ -262,8 +264,71 @@
                 background: #f3f4f6;
                 color: #374151;
             }
+            .studio-actions-wrapper {
+                display: flex !important;
+                justify-content: center !important;
+                align-items: center !important;
+                gap: 8px !important;
+            }
 
-            /* Action Interface Buttons Triggers */
+            .studio-action-cell {
+                white-space: nowrap !important;
+                width: 1% !important;
+                text-align: center !important;
+                vertical-align: middle !important;
+            }
+
+            .studio-btn {
+                display: inline-flex !important;
+                align-items: center !important;
+                gap: 6px !important;
+                padding: 6px 16px !important;
+                border-radius: 20px !important;
+                font-family: 'Montserrat', sans-serif !important;
+                font-size: 0.8rem !important;
+                font-weight: 600 !important;
+                letter-spacing: 0.5px !important;
+                text-decoration: none !important;
+                cursor: pointer !important;
+                border: 1px solid transparent !important;
+                background: transparent !important;
+                transition: all 0.2s ease-in-out !important;
+                box-shadow: 0 2px 4px rgba(0,0,0,0.02) !important;
+            }
+            .studio-btn-edit {
+                color: #4a433c !important;
+                border-color: #eae1d4 !important;
+                background-color: #fcfbfa !important;
+            }
+
+                .studio-btn-edit:hover {
+                    background-color: #f4f0ea !important;
+                    color: #c19a6b !important;
+                }
+
+            .studio-btn-archive {
+                color: #d9534f !important;
+                border-color: #ffdede !important;
+                background-color: #fff0f0 !important;
+            }
+
+                .studio-btn-archive:hover {
+                    background-color: #d9534f !important;
+                    color: #ffffff !important;
+                    border-color: #d9534f !important;
+                }
+
+            .studio-btn-unarchive {
+                color: #2b7a4b !important;
+                border-color: #d1e7dd !important;
+                background-color: #f1f8f5 !important;
+            }
+
+                .studio-btn-unarchive:hover {
+                    background-color: #2b7a4b !important;
+                    color: #ffffff !important;
+                    border-color: #2b7a4b !important;
+                }
             .crud-action-container {
                 display: flex;
                 gap: 8px;
@@ -301,7 +366,64 @@
                     background: #ffe4e6;
                 }
 
-            /* Modal Architecture Backdrop Wrapper Planes */
+            .studio-confirm-hidden {
+                display: none !important;
+            }
+
+            .archive-confirm-box {
+                align-items: center !important;
+                gap: 8px !important;
+                animation: fadeInInline 0.2s ease-in-out;
+                background: #fff5f5 !important;
+                border: 1px solid #ffdede !important;
+                padding: 4px 12px !important;
+                border-radius: 20px !important;
+            }
+
+            .confirm-text {
+                font-family: 'Montserrat', sans-serif !important;
+                font-size: 0.78rem !important;
+                font-weight: 600 !important;
+                color: #d9534f !important;
+                margin: 0 4px 0 0 !important;
+                letter-spacing: 0.3px;
+            }
+
+            html[dir="rtl"] .confirm-text {
+                margin: 0 0 0 4px !important;
+            }
+
+            .studio-btn-confirm-yes {
+                background-color: #d9534f !important;
+                color: #ffffff !important;
+                border: none !important;
+                padding: 4px 12px !important;
+                font-size: 0.75rem !important;
+                font-weight: 700 !important;
+                border-radius: 12px !important;
+                cursor: pointer !important;
+            }
+
+            .force-hidden {
+                display: none !important;
+            }
+
+            .studio-btn-confirm-no {
+                background-color: transparent !important;
+                color: #666 !important;
+                border: 1px solid #ccc !important;
+                padding: 4px 12px !important;
+                font-size: 0.75rem !important;
+                font-weight: 600 !important;
+                border-radius: 12px !important;
+                cursor: pointer !important;
+                transition: all 0.2s;
+            }
+
+                .studio-btn-confirm-no:hover {
+                    background-color: #eae1d4 !important;
+                    color: #4a433c !important;
+                }
             .studio-modal-backdrop {
                 position: fixed;
                 top: 0;
@@ -373,17 +495,6 @@
                 gap: 12px;
             }
 
-            /* Custom Modal Form Elements Override Controllers */
-            .studio-select-dropdown {
-                width: 100%;
-                padding: 10px;
-                border: 1px solid #ddd;
-                border-radius: 4px;
-                font-family: 'Montserrat', sans-serif;
-                font-size: 0.9rem;
-                background-color: #fff;
-            }
-
             .btn-modal-secondary {
                 border: 1px solid #ddd;
                 background: #fff;
@@ -413,9 +524,25 @@
                 gap: 6px;
             }
 
+            .studio-btn-hidden {
+                display: none !important;
+            }
+
                 .btn-modal-primary:hover {
                     background: #766e66;
                 }
+
+            @@keyframes fadeInInline {
+                from {
+                    opacity: 0;
+                    transform: scale(0.96);
+                }
+
+                to {
+                    opacity: 1;
+                    transform: scale(1);
+                }
+            }
 
             @@keyframes modal-slide-up {
                 from {
@@ -624,35 +751,35 @@
                                             @if (isSeeker) {
                                                 <td><span class="artisan-credit-text"><i class="fas fa-palette"></i> @p.HandmadeCreditName</span></td>
                                             }
-                                            <td>
-                                                <span class="status-toggle-pill @(p.IsActive ? "status-active" : "status-inactive")">
-                                                    @(p.IsActive ? "Active" : "Hidden")
-                                                </span>
-                                            </td>
-                                            <td>
-                                                <div class="crud-action-container">
-                                                    <button type="button" class="btn-crud btn-crud-edit"
-                                                            onclick="openUpdateModal({
-                                                        id: '@p.ProductId' ,
-                                                        title: '@JavaScriptEncoder.Default.Encode(p.Title)' , // FIX: p.Name ->
-                                                        p.Title
-                                                        desc: '@JavaScriptEncoder.Default.Encode(p.Description ?? "")',
-                                                        price: '@p.Price',
-                                                        discount: '@p.Discount',
-                                                        stock: '@p.Stock',
-                                                        categoryId: '@p.CategoryId', // FIX: p.CategoryID -> p.CategoryId
-                                                        isActive: @(p.IsActive ? "true" : "false"),
-                                                        artisanName: '@JavaScriptEncoder.Default.Encode(p.HandmadeCreditName ?? "")'
-                                                        })">
-                                                        <i class="fas fa-edit"></i> Edit
-                                                    </button>
+                                            <td class="studio-action-cell">
+                                                <div class="studio-actions-wrapper">
+                                                    <a asp-action="Edit" asp-route-id="@p.ProductId" class="studio-btn studio-btn-edit">
+                                                        <i class="fas fa-edit" style="font-size: 0.75rem;"></i> Edit
+                                                    </a>
 
-                                                    <form asp-action="DeleteProduct" asp-route-id="@p.ProductId" method="post" onsubmit="return confirm('Are you sure you want to archive/hide this product from your storefront?');" style="display:inline;">
-                                                        @Html.AntiForgeryToken()
-                                                        <button type="submit" class="btn-crud btn-crud-delete" style="background: #fff7ed; color: #c2410c;">
-                                                            <i class="fas fa-eye-slash"></i> Archive
-                                                        </button>
-                                                    </form>
+                                                    @if (p.IsActive) {
+                                                        <div class="d-inline-block">
+                                                            <button type="button" class="studio-btn studio-btn-archive" id="btn-arch-@p.ProductId" onclick="toggleInlineConfirm('@p.ProductId', true)">
+                                                                <i class="fas fa-archive" style="font-size: 0.75rem;"></i> Archive
+                                                            </button>
+
+                                                            <div class="archive-confirm-box studio-confirm-hidden" id="confirm-box-@p.ProductId">
+                                                                <span class="confirm-text">Are you sure?</span>
+                                                                <form asp-controller="Studio" asp-action="Archive" asp-route-id="@p.ProductId" method="post" style="margin: 0; display: inline;">
+                                                                    @Html.AntiForgeryToken()
+                                                                    <button type="submit" class="studio-btn-confirm-yes">Yes</button>
+                                                                </form>
+                                                                <button type="button" class="studio-btn-confirm-no" onclick="toggleInlineConfirm('@p.ProductId', false)">No</button>
+                                                            </div>
+                                                        </div>
+                                                    } else {
+                                                        <form asp-controller="Studio" asp-action="Unarchive" asp-route-id="@p.ProductId" method="post" style="margin: 0;">
+                                                            @Html.AntiForgeryToken()
+                                                            <button type="submit" class="studio-btn studio-btn-unarchive">
+                                                                <i class="fas fa-box-open" style="font-size: 0.75rem;"></i> Unarchive
+                                                            </button>
+                                                        </form>
+                                                    }
                                                 </div>
                                             </td>
                                         </tr>
@@ -1013,6 +1140,20 @@
                         previewLabel.textContent = "EGP " + computedFinal.toFixed(2);
                         previewLabel.style.color = discountAmount > 0 ? "#166534" : "#111827";
                     }
+                }
+            }
+            function toggleInlineConfirm(productId, showConfirm) {
+                const archiveBtn = document.getElementById(`btn-arch-${productId}`);
+                const confirmBox = document.getElementById(`confirm-box-${productId}`);
+
+                if (showConfirm) {
+                    archiveBtn.classList.add('force-hidden');
+                    confirmBox.classList.remove('studio-confirm-hidden');
+                    confirmBox.style.display = 'inline-flex';
+                } else {
+                    archiveBtn.classList.remove('force-hidden');
+                    confirmBox.classList.add('studio-confirm-hidden');
+                    confirmBox.style.display = 'none';
                 }
             }
     </script>

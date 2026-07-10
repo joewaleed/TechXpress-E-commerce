@@ -1,0 +1,97 @@
+﻿@using System.Text.Encodings.Web
+@using System.Text.Json
+@model Lamasat_MVC.Models.ShopViewModel
+@inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer Localizer
+
+@{
+    ViewData["Title"] = Localizer["Featured Products | Lamsat"];
+    var isRtl = System.Globalization.CultureInfo.CurrentCulture.TextInfo.IsRightToLeft;
+
+    var sortedProducts = Model?.Products?
+        .OrderByDescending(p => p.AverageRating)
+        .ToList() ?? new List<Lamasat.Application.DTOs.Product.ProductDto>();
+}
+
+<!DOCTYPE html>
+<html lang="@System.Globalization.CultureInfo.CurrentCulture.TwoLetterISOLanguageName" dir="@(isRtl ? "rtl" : "ltr")">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="/style/style-jewelry.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="breadcrumb">
+        <a href="/Home/Index">@Localizer["Home"]</a> › <span>@Localizer["Featured Products"]</span>
+    </div>
+
+    <div class="page-header">
+        <h1>@Localizer["Featured Products"]</h1>
+        <p>@Localizer["Discover handcrafted Egyptian treasures"]</p>
+    </div>
+
+    <div class="categories-bar">
+        <div class="cat-pill active" onclick="filterCategory('all', this)">@Localizer["All"]</div>
+        <div class="cat-pill" onclick="filterCategory('Vase', this)">@Localizer["Vases"]</div>
+        <div class="cat-pill" onclick="filterCategory('Portrait', this)">@Localizer["Portraits"]</div>
+    </div>
+
+    <section class="products-section">
+        <div class="products-grid" id="productsGrid">
+            @if (sortedProducts.Any()) {
+                foreach (var p in sortedProducts) {
+                    <div class="product-card">
+                        <div class="product-card-img">
+                            @if (!string.IsNullOrEmpty(p.Images)) {
+                                <img src="@p.Images" alt="@p.Title" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                            }
+                            <span style="@(!string.IsNullOrEmpty(p.Images) ? "display:none;" : "display:flex;") font-size:6rem;">🏺</span>
+                        </div>
+                        <div class="product-card-body">
+                            <p class="category-tag">📍 @(p.HandmadeCreditName ?? "Handcrafted")</p>
+                            <h3>@p.Title</h3>
+                            <div class="rating">
+                                <span class="stars">
+                                    @{
+                                        int fullStars = (int)Math.Floor(p.AverageRating);
+                                        // 💡 Fixed: Added 'm' suffix to 0.5 to declare it explicitly as a decimal type
+                                        bool halfStar = (p.AverageRating - fullStars) >= 0.5m;
+                                        int emptyStars = 5 - fullStars - (halfStar ? 1 : 0);
+                                    }
+                                    @Html.Raw(new string('★', fullStars))@(halfStar ? "½" : "")@Html.Raw(new string('☆', emptyStars))
+                                </span>
+                                <span class="review-count">@p.AverageRating.ToString("0.0") (@p.ReviewsCount)</span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 8px; justify-content: space-between; margin-top:14px;">
+                                <span class="price">EGP @p.FinalPrice.ToString("F2")</span>
+                                <button class="add-to-cart-btn" onclick="addToCart(event, @p.ProductId, '@JavaScriptEncoder.Default.Encode(p.Title)', @p.FinalPrice)">
+                                    @Localizer["Add to Cart"]
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                }
+            } else {
+                <div class="no-results" style="grid-column: 1 / -1; text-align: center; padding: 50px;">
+                    <p>@Localizer["No products found in the database collection."]</p>
+                </div>
+            }
+        </div>
+    </section>
+
+    <div id="toastContainer"></div>
+
+    <script>
+            window.dbProductsJson = @Html.Raw(JsonSerializer.Serialize(sortedProducts))
+            window.dbJewelryJson = window.dbProductsJson;
+            window.localizedStrings = {
+                addedToCart: "@Localizer["added to cart!"]"
+            };
+    </script>
+
+    <script src="/js/js-jewelry.js" asp-append-version="true"></script>
+</body>
+</html>

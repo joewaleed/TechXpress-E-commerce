@@ -1,4 +1,3 @@
-        // ==================== PRODUCTS DATA ====================
         const defaultProducts = [
             { id: 1, name: "Terracotta Vase", origin: "Upper Egypt", price: 450, originalPrice: 550, rating: 4.8, reviews: 120, onSale: true, image: "https://images.unsplash.com/photo-1612196808214-b8e1d6145a8c?w=400&h=400&fit=crop", emoji: "🏺", category: "pottery" },
             { id: 2, name: "Lotus Earrings", origin: "Cairo", price: 1200, originalPrice: null, rating: 4.9, reviews: 85, onSale: false, image: "https://images.unsplash.com/photo-1630019852942-f89202989a59?w=400&h=400&fit=crop", emoji: "💎", category: "jewelry" },
@@ -24,7 +23,10 @@
             renderProducts();
         }
 
-        function saveCart() { localStorage.setItem('globalCart', JSON.stringify(cart)); updateBadges(); }
+        function saveCart() {
+            localStorage.setItem('globalCart', JSON.stringify(cart));
+            if (typeof updateBadges === "function") updateBadges();
+        }
         function saveWishlist() { localStorage.setItem('lamsat_wishlist', JSON.stringify(wishlistIds)); updateBadges(); renderWishlistItems(); }
 
         function getStars(rating) {
@@ -66,16 +68,19 @@
             }).join('');
         }
 
-        function handleProductClick(id) {
-            const product = products.find(p => p.id === id);
-            if (product && (product.id === 5 || product.name.includes("Lantern"))) {
-                window.location.href = '../pages/product.html';
-            } else if (product && product.name.includes("Earrings")) {
-                window.location.href = '../pages/jewelry.html';
-            } else if (product && product.name.includes("Vase")) {
-                window.location.href = '../pages/shop.html';
+        function handleProductClick(id, title) {
+            // Dynamic matching based on database string properties
+            if (title.toLowerCase().includes("lantern") || title.toLowerCase().includes("brass")) {
+                window.location.href = '/Shop/Details/' + id; // Standard MVC details routing pattern
+            } else if (title.toLowerCase().includes("earrings") || title.toLowerCase().includes("jewelry")) {
+                window.location.href = '/Shop/Details/' + id;
+            } else if (title.toLowerCase().includes("vase")) {
+                window.location.href = '/Shop/Index';
             } else {
-                toast(`📄 "${product?.name}" - More details coming soon!`);
+                const textMessage = window.localizedStrings ? window.localizedStrings.detailsComingSoon : "More details coming soon";
+                if (typeof toast === "function") {
+                    toast(`📄 "${title}" - ${textMessage}`);
+                }
             }
         }
 
@@ -95,35 +100,16 @@
             updateWishIcon();
         }
 
-        function addToCart(e, id) {
-            e.stopPropagation();
-            const product = products.find(p => p.id === id);
-            if (!product) return;
-            const existing = cart.find(i => i.name === product.name);
+        function addToCart(event, id, name, price) {
+            event.stopPropagation();
+            const existing = cart.find(item => item.id === id);
             if (existing) {
                 existing.quantity = (existing.quantity || 1) + 1;
             } else {
-                cart.push({
-                    id: product.id,
-                    name: product.name,
-                    price: product.price,
-                    emoji: product.emoji,
-                    image: product.image,
-                    quantity: 1
-                });
+                cart.push({ id: id, name: name, price: price, quantity: 1 });
             }
             saveCart();
-            toast(`✅ ${product.name} added to cart!`);
-            renderProducts();
-            
-            const btn = e.target;
-            const originalText = btn.textContent;
-            btn.textContent = '✓';
-            btn.classList.add('added');
-            setTimeout(() => {
-                btn.textContent = originalText;
-                btn.classList.remove('added');
-            }, 500);
+            if (typeof toast === "function") toast(`🛒 ${name} added to cart!`);
         }
 
         function updateBadges() {
@@ -242,7 +228,6 @@
             toast('Removed from wishlist');
         }
 
-        // ==================== SEARCH FUNCTION - ممتازة ====================
         function openSearch() { 
             document.getElementById('searchOverlay').classList.add('active'); 
             document.getElementById('searchInput').focus(); 
@@ -291,8 +276,6 @@
                 toast(`📄 "${product?.name}" - More details coming soon!`);
             }
         }
-
-        // ==================== AUTH ====================
         function openAuth() { document.getElementById('authOverlay').classList.add('active'); resetAuthForm(); }
         function closeAuth() { document.getElementById('authOverlay').classList.remove('active'); }
         function toggleAuth() { isLogin = !isLogin; resetAuthForm(); }

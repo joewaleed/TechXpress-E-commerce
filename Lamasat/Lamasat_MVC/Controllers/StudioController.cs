@@ -4,6 +4,7 @@ using Lamasat.Application.Interfaces.IService;
 using Lamasat.Application.Interfaces.Services;
 using Lamasat.Application.Services;
 using Lamasat.Domain;
+using Lamasat.Infrastructure;
 using Lamasat.Infrastructure.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -16,22 +17,51 @@ namespace Lamasat.Web.Controllers {
         private readonly ICategoryService _categoryService;
         private readonly ISellerService _sellerService;
         private readonly ICloudinaryService _cloudinaryService;
+        private readonly AppDbContext _context;
 
         public StudioController(
             IProductService productService,
             ICategoryService categoryService,
             ISellerService sellerService,
-            ICloudinaryService cloudinaryService) {
+            ICloudinaryService cloudinaryService,
+            AppDbContext context) {
             _productService = productService;
             _categoryService = categoryService;
             _sellerService = sellerService;
             _cloudinaryService = cloudinaryService;
+            _context = context;
         }
 
         [HttpGet]
         public IActionResult ApplyForStore() {
             var model = new Lamasat.Application.DTOs.Seller.UpdateSellerDto();
             return View(model);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Archive(int id) {
+            var product = await _context.Products.FindAsync(id);
+            if (product == null) return NotFound();
+
+            product.IsActive = false;
+            _context.Update(product);
+            await _context.SaveChangesAsync();
+
+            return RedirectToAction(nameof(Index));
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Unarchive(int id) {
+            var product = await _context.Products.FindAsync(id);
+            if (product == null) return NotFound();
+
+            product.IsActive = true;
+            _context.Update(product);
+            await _context.SaveChangesAsync();
+
+            return RedirectToAction(nameof(Index));
         }
 
         [HttpGet]

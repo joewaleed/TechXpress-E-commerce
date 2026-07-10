@@ -21,10 +21,9 @@ namespace Lamasat.Infrastructure.Repositories
                 .ToListAsync();
         }
 
-        public async Task<IEnumerable<Product>> GetProductsBySellerAsync(int sellerId)
-        {
+        public async Task<IEnumerable<Product>> GetProductsBySellerAsync(int sellerId) {
             return await _dbSet
-                .Where(p => p.SellerId == sellerId && p.IsActive)
+                .Where(p => p.SellerId == sellerId)
                 .Include(p => p.Category)
                 .Include(p => p.Seller)
                 .Include(p => p.Reviews)
@@ -89,7 +88,6 @@ namespace Lamasat.Infrastructure.Repositories
 
         public async Task<IEnumerable<Product>> GetFeaturedProductsAsync(int count = 10)
         {
-            // بما إنه مش موجود IsFeatured، هنرجع أحدث المنتجات
             return await _dbSet
                 .Where(p => p.IsActive)
                 .OrderByDescending(p => p.CreatedAt)

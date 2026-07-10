@@ -198,4 +198,10 @@
   <data name="UploadImagePlaceholder" xml:space="preserve">
     <value>Click or drag an image here to upload</value>
   </data>
+  <data name="ArchiveButton" xml:space="preserve">
+    <value>Archive</value>
+  </data>
+  <data name="ConfirmArchive" xml:space="preserve">
+    <value>Are you sure?</value>
+  </data>
 </root>
