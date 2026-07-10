@@ -17,7 +17,8 @@ public partial class Seller
 
     public decimal Balance { get; set; }
 
-    public string VerificationStatus { get; set; } = null!;
+    public string VerificationStatus { get; set; } = "Pending";
+    public string? RejectionReason { get; set; } 
 
     public DateTime CreatedAt { get; set; }
 

@@ -41,7 +41,8 @@ namespace Lamasat.Infrastructure.Repositories
                 .Where(p => p.IsActive &&
                     (p.Title.ToLower().Contains(searchTerm) ||
                      p.Description.ToLower().Contains(searchTerm) ||
-                     p.Category.CategoryName.ToLower().Contains(searchTerm)))
+                     p.Category.NameAr.ToLower().Contains(searchTerm)||
+                     p.Category.NameEn.ToLower().Contains(searchTerm)))
                 .Include(p => p.Category)
                 .Include(p => p.Seller)
                 .Include(p => p.Reviews)

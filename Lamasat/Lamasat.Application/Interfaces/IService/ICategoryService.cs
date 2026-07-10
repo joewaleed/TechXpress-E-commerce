@@ -1,6 +1,6 @@
 ﻿using Lamasat.Application.DTOs.Category;
 
-namespace Lamasat.Application.Interfaces.Services
+namespace Lamasat.Application.Interfaces.IService
 {
     public interface ICategoryService
     {

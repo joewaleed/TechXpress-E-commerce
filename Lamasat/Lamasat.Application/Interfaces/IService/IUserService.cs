@@ -1,6 +1,6 @@
 ﻿using Lamasat.Application.DTOs.User;
 
-namespace Lamasat.Application.Interfaces.Services
+namespace Lamasat.Application.Interfaces.IService
 {
     public interface IUserService
     {
@@ -19,5 +19,6 @@ namespace Lamasat.Application.Interfaces.Services
         Task<bool> DeactivateUserAsync(int userId);
         Task<int> GetUserCountByRoleAsync(string role);
         Task<bool> EmailExistsAsync(string email);
+        Task ToggleUserStatusAsync(int userId, bool isActive);
     }
 }

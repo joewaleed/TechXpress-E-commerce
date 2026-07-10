@@ -1,5 +1,6 @@
 ﻿using Lamasat.Application.DTOs.Seller;
 using Lamasat.Application.DTOs.User;
+using Lamasat.Application.Interfaces.IService;
 using Lamasat.Application.Interfaces.Services;
 using Lamasat_MVC.Models;
 using Microsoft.AspNetCore.Authentication;
@@ -33,25 +34,26 @@ namespace Lamasat_MVC.Controllers
             ViewBag.ReturnUrl = returnUrl;
             return View(new LoginViewModel());
         }
-
         [HttpPost]
-        public async Task<IActionResult> Login(LoginViewModel model, string? returnUrl = null)
-        {
-            if (!ModelState.IsValid)
-            {
+        public async Task<IActionResult> Login(LoginViewModel model, string? returnUrl = null) {
+            if (!ModelState.IsValid) {
                 ViewBag.ReturnUrl = returnUrl;
                 return View(model);
             }
-
-            try
-            {
-                var loginDto = new LoginDto
-                {
+            try {
+                var loginDto = new LoginDto {
                     Email = model.Email,
                     Password = model.Password
                 };
 
                 var response = await _authService.LoginAsync(loginDto);
+                if (response.User != null && !response.User.IsActive) {
+                    ModelState.AddModelError("", "Your account has been suspended by an administrator.");
+                    ViewBag.ReturnUrl = returnUrl;
+                    return View(model);
+                }
+
+                // 3. Complete authentication if active
                 await SignInUserAsync(response.User, response.Token);
 
                 TempData["Success"] = $"Welcome back, {response.User.FirstName}!";
@@ -60,9 +62,7 @@ namespace Lamasat_MVC.Controllers
                     return Redirect(returnUrl);
 
                 return RedirectToAction("Index", "Home");
-            }
-            catch (Exception ex)
-            {
+            } catch (Exception ex) {
                 ModelState.AddModelError("", ex.Message);
                 ViewBag.ReturnUrl = returnUrl;
                 return View(model);
@@ -108,6 +108,8 @@ namespace Lamasat_MVC.Controllers
         }
 
         [HttpPost]
+        [Route("Auth/Logout")]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Logout()
         {
             await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);

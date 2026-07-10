@@ -1,0 +1,21 @@
+﻿@model Lamasat.Application.DTOs.Seller.SellerDto
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IViewLocalizer Localizer
+
+<div class="profile-container" style="max-width: 800px; margin: 40px auto; padding: 30px; background: #fff;">
+    <img src="@Model.LogoUrl" style="width:150px; border-radius:50%;" />
+    <h1>@Model.StoreName</h1>
+    <p>@Model.StoreDescription</p>
+
+    <form asp-action="ProcessSeller" method="post">
+        <input type="hidden" name="SellerId" value="@Model.SellerId" />
+
+        <div class="form-group" style="margin: 20px 0;">
+            <label>Rejection Reason (if rejecting):</label>
+            <textarea name="Reason" class="form-control" rows="3"></textarea>
+        </div>
+
+        <button type="submit" name="status" value="Approved" class="btn btn-success">Approve Seller</button>
+        <button type="submit" name="status" value="Rejected" class="btn btn-danger">Reject Seller</button>
+    </form>
+</div>

@@ -183,4 +183,19 @@
   <data name="AddProductBtn" xml:space="preserve">
     <value>إضافة المنتج للمتجر</value>
   </data>
+  <data name="ProductDescriptionLabel" xml:space="preserve">
+    <value>وصف المنتج</value>
+  </data>
+  <data name="ProductDescriptionPlaceholder" xml:space="preserve">
+    <value>اكتب القصة الكامنة وراء تحفتك اليدوية...</value>
+  </data>
+  <data name="DescriptionHelpText" xml:space="preserve">
+    <value>بحد أقصى 1000 حرف. صف المواد والتقنية المستخدمة.</value>
+  </data>
+  <data name="ProductImageLabel" xml:space="preserve">
+    <value>صورة المنتج</value>
+  </data>
+  <data name="UploadImagePlaceholder" xml:space="preserve">
+    <value>اضغط أو اسحب الصورة هنا لرفعها</value>
+  </data>
 </root>

@@ -1,9 +1,11 @@
-﻿@model Lamasat.Application.DTOs.Product.CreateProductDto
+﻿@using System.Text.Encodings.Web
+@model Lamasat.Application.DTOs.Product.CreateProductDto
 @inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer Localizer
 
 @{
     ViewData["Title"] = User.IsInRole("Seeker") ? Localizer["SeekerStudioTitle"] : Localizer["SellerStudioTitle"];
     bool isSeeker = User.IsInRole("Seeker");
+    bool isArabic = System.Globalization.CultureInfo.CurrentCulture.TwoLetterISOLanguageName.Equals("ar", StringComparison.OrdinalIgnoreCase);
 }
 
 <!DOCTYPE html>
@@ -15,20 +17,428 @@
     <title>@ViewData["Title"]</title>
 
     <link rel="stylesheet" href="~/style/style-vendor-dashboard.css" asp-append-version="true" />
-
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+            .custom-combobox {
+                position: relative;
+                display: inline-block;
+                width: 100%;
+            }
+
+            .dropdown-options-box {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: #fff;
+                border: 1px solid #ddd;
+                border-top: none;
+                max-height: 200px;
+                overflow-y: auto;
+                z-index: 1000;
+                box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+                border-radius: 0 0 4px 4px;
+            }
+
+            .option-item {
+                padding: 10px;
+                cursor: pointer;
+                color: #333;
+            }
+
+                .option-item:hover {
+                    background-color: #f5f5f5;
+                }
+
+            .dynamic-add-btn {
+                border-top: 1px solid #eee;
+                color: #8a8279;
+                font-weight: bold;
+                background: #fafafa;
+            }
+
+            /* Alert Box Custom Styling */
+            .studio-alert {
+                position: relative;
+                padding: 15px 45px 15px 20px;
+                border-radius: 4px;
+                margin-bottom: 25px;
+                font-family: 'Montserrat', sans-serif;
+                font-size: 0.9rem;
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+                transition: opacity 0.4s ease, transform 0.4s ease;
+            }
+
+            .studio-alert-success {
+                background-color: #f0fdf4;
+                border: 1px solid #bbf7d0;
+                color: #166534;
+            }
+
+            .close-alert-btn {
+                position: absolute;
+                right: 15px;
+                top: 50%;
+                transform: translateY(-50%);
+                background: none;
+                border: none;
+                font-size: 1.3rem;
+                cursor: pointer;
+                line-height: 1;
+                color: inherit;
+                opacity: 0.6;
+                transition: opacity 0.2s ease;
+            }
+
+                .close-alert-btn:hover {
+                    opacity: 1;
+                }
+
+            .studio-alert-danger {
+                background-color: #fdf2f2;
+                border: 1px solid #f8b4b4;
+                color: #9b1c1c;
+            }
+
+            .studio-alert i {
+                font-size: 1.1rem;
+            }
+
+            .studio-nav-item {
+                cursor: pointer;
+                transition: background 0.2s ease, color 0.2s ease;
+            }
+
+            /* CRUD Table Core Typography & Spacing Components */
+            .catalog-count-badge {
+                background: #8a8279;
+                color: #fff;
+                padding: 4px 10px;
+                font-size: 0.8rem;
+                border-radius: 20px;
+                font-weight: 600;
+                font-family: 'Montserrat', sans-serif;
+            }
+
+            .table-responsive {
+                width: 100%;
+                overflow-x: auto;
+                margin-top: 15px;
+            }
+
+            .studio-crud-table {
+                width: 100%;
+                border-collapse: collapse;
+                font-family: 'Montserrat', sans-serif;
+                text-align: left;
+                font-size: 0.88rem;
+            }
+
+                .studio-crud-table th {
+                    background: #fafafa;
+                    padding: 12px 15px;
+                    font-weight: 600;
+                    color: #555;
+                    border-bottom: 2px solid #eee;
+                    text-transform: uppercase;
+                    font-size: 0.75rem;
+                    letter-spacing: 0.5px;
+                }
+
+                .studio-crud-table td {
+                    padding: 14px 15px;
+                    border-bottom: 1px solid #f2f2f2;
+                    vertical-align: middle;
+                }
+
+                .studio-crud-table tbody tr:hover {
+                    background-color: #fcfcfb;
+                }
+
+            /* Image Elements */
+            .table-thumbnail {
+                width: 50px;
+                height: 50px;
+                border-radius: 4px;
+                object-fit: cover;
+                border: 1px solid #e5e5e5;
+                background: #f9f9f9;
+            }
+
+            /* Details & Pills Layouts */
+            .p-title {
+                font-weight: 600;
+                color: #222;
+                margin-bottom: 2px;
+            }
+
+            .p-desc {
+                display: block;
+                max-width: 260px;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                font-size: 0.8rem;
+                color: #777;
+            }
+
+            .badge-category {
+                background: #f3f4f6;
+                color: #4b5563;
+                font-weight: 500;
+                font-size: 0.78rem;
+                padding: 4px 8px;
+                border-radius: 4px;
+            }
+
+            .artisan-credit-text {
+                font-size: 0.82rem;
+                color: #8a8279;
+                font-weight: 500;
+            }
+
+            /* Prices Engine & Discounts UI */
+            .original-price-slashed {
+                text-decoration: line-through;
+                color: #a3a3a3;
+                font-size: 0.8rem;
+                line-height: 1;
+            }
+
+            .active-discounted-price {
+                font-weight: 700;
+                color: #111827;
+                display: flex;
+                align-items: center;
+                gap: 6px;
+            }
+
+            .discount-pill {
+                background: #fee2e2;
+                color: #991b1b;
+                font-size: 0.7rem;
+                font-weight: 600;
+                padding: 1px 5px;
+                border-radius: 3px;
+            }
+
+            /* Stock Levels Indicators */
+            .stock-indicator {
+                font-weight: 600;
+                font-size: 0.82rem;
+            }
+
+            .stock-ok {
+                color: #16a34a;
+            }
+
+            .stock-low {
+                color: #dc2626;
+                padding-left: 2px;
+                position: relative;
+                animation: flash-alert 2s infinite alternate;
+            }
+
+            /* Status Toggle Indicators */
+            .status-toggle-pill {
+                display: inline-block;
+                padding: 3px 8px;
+                border-radius: 12px;
+                font-size: 0.75rem;
+                font-weight: 600;
+            }
+
+            .status-active {
+                background: #dcfce7;
+                color: #15803d;
+            }
+
+            .status-inactive {
+                background: #f3f4f6;
+                color: #374151;
+            }
+
+            /* Action Interface Buttons Triggers */
+            .crud-action-container {
+                display: flex;
+                gap: 8px;
+                justify-content: center;
+            }
+
+            .btn-crud {
+                border: none;
+                padding: 6px 12px;
+                border-radius: 4px;
+                font-size: 0.8rem;
+                font-weight: 600;
+                cursor: pointer;
+                display: inline-flex;
+                align-items: center;
+                gap: 5px;
+                transition: background-color 0.15s ease;
+            }
+
+            .btn-crud-edit {
+                background: #f5f3f0;
+                color: #5c554e;
+            }
+
+                .btn-crud-edit:hover {
+                    background: #eae5df;
+                }
+
+            .btn-crud-delete {
+                background: #fff1f2;
+                color: #be123c;
+            }
+
+                .btn-crud-delete:hover {
+                    background: #ffe4e6;
+                }
+
+            /* Modal Architecture Backdrop Wrapper Planes */
+            .studio-modal-backdrop {
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: rgba(0, 0, 0, 0.4);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 2000;
+                backdrop-filter: blur(2px);
+            }
+
+            .studio-modal-window {
+                background: #fff;
+                width: 100%;
+                max-width: 650px;
+                border-radius: 6px;
+                box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+                display: flex;
+                flex-direction: column;
+                overflow: hidden;
+                animation: modal-slide-up 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            }
+
+            .studio-modal-header {
+                padding: 18px 24px;
+                border-bottom: 1px solid #eee;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                background: #fafafa;
+            }
+
+                .studio-modal-header h3 {
+                    margin: 0;
+                    font-family: 'Cormorant Garamond', serif;
+                    font-size: 1.4rem;
+                    font-weight: 600;
+                    color: #222;
+                }
+
+            .modal-close-x-btn {
+                background: none;
+                border: none;
+                font-size: 1.6rem;
+                cursor: pointer;
+                line-height: 1;
+                color: #888;
+            }
+
+                .modal-close-x-btn:hover {
+                    color: #111;
+                }
+
+            .studio-modal-body {
+                padding: 24px;
+                max-height: 75vh;
+                overflow-y: auto;
+            }
+
+            .studio-modal-footer {
+                padding: 15px 24px;
+                border-top: 1px solid #eee;
+                background: #fafafa;
+                display: flex;
+                justify-content: flex-end;
+                gap: 12px;
+            }
+
+            /* Custom Modal Form Elements Override Controllers */
+            .studio-select-dropdown {
+                width: 100%;
+                padding: 10px;
+                border: 1px solid #ddd;
+                border-radius: 4px;
+                font-family: 'Montserrat', sans-serif;
+                font-size: 0.9rem;
+                background-color: #fff;
+            }
+
+            .btn-modal-secondary {
+                border: 1px solid #ddd;
+                background: #fff;
+                color: #555;
+                padding: 8px 16px;
+                border-radius: 4px;
+                font-weight: 600;
+                cursor: pointer;
+                font-size: 0.85rem;
+            }
+
+                .btn-modal-secondary:hover {
+                    background: #f9f9f9;
+                }
+
+            .btn-modal-primary {
+                background: #8a8279;
+                border: none;
+                color: #fff;
+                padding: 8px 18px;
+                border-radius: 4px;
+                font-weight: 600;
+                cursor: pointer;
+                font-size: 0.85rem;
+                display: flex;
+                align-items: center;
+                gap: 6px;
+            }
+
+                .btn-modal-primary:hover {
+                    background: #766e66;
+                }
+
+            @@keyframes modal-slide-up {
+                from {
+                    transform: translateY(20px);
+                    opacity: 0;
+                }
+
+                to {
+                    transform: translateY(0);
+                    opacity: 1;
+                }
+            }
+    </style>
 </head>
 <body class="studio-body">
 
     <div class="studio-layout-wrapper">
-
         <aside class="studio-sidebar">
             <nav class="studio-nav">
-                <div class="studio-nav-item active">
+                <div class="studio-nav-item active" id="nav-dashboard" onclick="switchTab('dashboard')">
                     <i class="fas fa-tachometer-alt"></i> <span>@Localizer["NavDashboard"]</span>
                 </div>
-                <div class="studio-nav-item">
+                <div class="studio-nav-item" id="nav-products" onclick="switchTab('products')">
                     <i class="fas fa-box"></i> <span>@Localizer["NavProducts"]</span>
                 </div>
                 <div class="studio-nav-item">
@@ -41,7 +451,6 @@
         </aside>
 
         <main class="studio-main-content">
-
             <div class="studio-topbar">
                 <div class="studio-welcome">
                     <h1>@Localizer["WelcomeBack"], @(User.Identity?.Name ?? "Artisan")</h1>
@@ -53,73 +462,559 @@
                 </div>
             </div>
 
-            <div class="studio-stats-grid">
-                <div class="studio-stat-card">
-                    <h3><i class="fas fa-coins"></i> @Localizer["TotalSales"]</h3>
-                    <div class="studio-stat-number">EGP 4,250.00</div>
+            @if (TempData["Success"] != null) {
+                <div class="studio-alert studio-alert-success" id="autoDismissAlert">
+                    <i class="fas fa-check-circle"></i>
+                    <span>@TempData["Success"]</span>
+                    <button type="button" class="close-alert-btn" onclick="dismissAlert()">&times;</button>
                 </div>
-                <div class="studio-stat-card">
-                    <h3><i class="fas fa-clock"></i> @Localizer["PendingOrders"]</h3>
-                    <div class="studio-stat-number">12</div>
+            }
+            @if (TempData["Error"] != null || !ViewData.ModelState.IsValid) {
+                <div class="studio-alert studio-alert-danger" id="autoDismissAlert">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <div style="flex-grow: 1;">
+                        @if (TempData["Error"] != null) {
+                            <p style="margin: 0;">@TempData["Error"]</p>
+                        }
+                        <div asp-validation-summary="All" style="margin-top: 5px; font-size: 0.85rem; padding-left: 15px;"></div>
+                    </div>
+                    <button type="button" class="close-alert-btn" onclick="dismissAlert()">&times;</button>
                 </div>
-                <div class="studio-stat-card">
-                    <h3><i class="fas fa-wallet"></i> @Localizer["CurrentBalance"]</h3>
-                    <div class="studio-stat-number">EGP 1,840.50</div>
+            }
+
+            <div id="dashboardPanel">
+                <div class="studio-stats-grid">
+                    <div class="studio-stat-card">
+                        <h3><i class="fas fa-coins"></i> @Localizer["TotalSales"]</h3>
+                        <div class="studio-stat-number">EGP 4,250.00</div>
+                    </div>
+                    <div class="studio-stat-card">
+                        <h3><i class="fas fa-clock"></i> @Localizer["PendingOrders"]</h3>
+                        <div class="studio-stat-number">12</div>
+                    </div>
+                    <div class="studio-stat-card">
+                        <h3><i class="fas fa-wallet"></i> @Localizer["CurrentBalance"]</h3>
+                        <div class="studio-stat-number">EGP 1,840.50</div>
+                    </div>
+                </div>
+
+                <div class="studio-form-card">
+                    <h3><i class="fas fa-plus-circle"></i> @Localizer["QuickAddProduct"]</h3>
+                    <form asp-action="CreateProduct" method="post" enctype="multipart/form-data">
+                        @Html.AntiForgeryToken()
+                        <div class="studio-form-grid">
+                            @if (isSeeker) {
+                                <div class="studio-field-group studio-full-width-field">
+                                    <div class="studio-seeker-banner">
+                                        <label><i class="fas fa-hammer"></i> @Localizer["HandmakerNameLabel"]</label>
+                                        <input type="text" asp-for="HandmadeCreditName" placeholder="@Localizer["HandmakerNamePlaceholder"]" required />
+                                        <small class="studio-field-hint">@Localizer["HandmakerCreditHint"]</small>
+                                    </div>
+                                </div>
+                            }
+                            <div class="studio-field-group">
+                                <label>@Localizer["ProductName"]</label>
+                                <input type="text" asp-for="Name" placeholder="e.g., Handwoven Carpet" required />
+                            </div>
+                            <div class="studio-field-group">
+                                <label>@Localizer["PriceEGP"]</label>
+                                <input type="number" step="0.01" asp-for="Price" placeholder="0.00" required />
+                            </div>
+                            <div class="studio-field-group">
+                                <label>@Localizer["Quantity"]</label>
+                                <input type="number" asp-for="Stock" placeholder="10" required />
+                            </div>
+                            <div class="studio-field-group">
+                                <label>@Localizer["Category"]</label>
+                                <div class="custom-combobox">
+                                    <input type="text" id="categorySearchInput" placeholder="Search or type a new category..." autocomplete="off" class="form-control" />
+                                    <input type="hidden" asp-for="CategoryId" id="selectedCategoryId" required />
+                                    <div id="categoryDropdownList" class="dropdown-options-box" style="display: none;">
+                                        @if (ViewBag.Categories != null) {
+                                            foreach (var cat in ViewBag.Categories) {
+                                                <div class="option-item" data-id="@cat.CategoryId" data-en="@cat.NameEn" data-ar="@cat.NameAr">
+                                                    @(isArabic ? cat.NameAr : cat.NameEn)
+                                                </div>
+                                            }
+                                        }
+                                        <div id="quickAddRow" class="option-item dynamic-add-btn" style="display: none; color: #b85c5c; cursor: default;">
+                                            <i class="fas fa-exclamation-circle"></i> Category not found.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="studio-field-group studio-full-width-field">
+                            <label><i class="fas fa-align-left"></i> @Localizer["ProductDescriptionLabel"]</label>
+                            <textarea name="Description" class="studio-textarea-control" placeholder="@Localizer["ProductDescriptionPlaceholder"]" rows="4" maxlength="1000"></textarea>
+                        </div>
+                        <div class="studio-field-group studio-full-width-field">
+                            <label><i class="fas fa-image"></i> @Localizer["ProductImageLabel"] <span class="studio-required">*</span></label>
+                            <div class="studio-upload-box">
+                                <input type="file" name="ImageFile" id="productImageInput" accept="image/*" required onchange="previewImage(this)" />
+                                <div class="studio-upload-placeholder" id="uploadPlaceholder">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                    <p>@Localizer["UploadImagePlaceholder"]</p>
+                                </div>
+                                <img id="imagePreview" src="#" alt="Preview" class="studio-img-preview-el hidden" />
+                            </div>
+                        </div>
+                        <div class="studio-form-actions">
+                            <button type="submit" class="studio-submit-btn">
+                                <i class="fas fa-save"></i> @Localizer["AddProductBtn"]
+                            </button>
+                        </div>
+                    </form>
                 </div>
             </div>
 
-            <div class="studio-form-card">
-                <h3><i class="fas fa-plus-circle"></i> @Localizer["QuickAddProduct"]</h3>
-
-                <form asp-action="CreateProduct" method="post" enctype="multipart/form-data">
-                    <div class="studio-form-grid">
-
-                        @if (isSeeker) {
-                            <div class="studio-field-group studio-full-width-field">
-                                <div class="studio-seeker-banner">
-                                    <label><i class="fas fa-hammer"></i> @Localizer["HandmakerNameLabel"]</label>
-                                    <input type="text" asp-for="HandmadeCreditName" placeholder="@Localizer["HandmakerNamePlaceholder"]" required />
-                                    <small class="studio-field-hint">@Localizer["HandmakerCreditHint"]</small>
-                                </div>
-                            </div>
-                        }
-
-                        <div class="studio-field-group">
-                            <label>@Localizer["ProductName"]</label>
-                            <input type="text" asp-for="Name" placeholder="e.g., Handwoven Carpet" required />
-                        </div>
-
-                        <div class="studio-field-group">
-                            <label>@Localizer["PriceEGP"]</label>
-                            <input type="number" step="0.01" asp-for="Price" placeholder="0.00" required />
-                        </div>
-
-                        <div class="studio-field-group">
-                            <label>@Localizer["Quantity"]</label>
-                            <input type="number" asp-for="Stock" placeholder="10" required />
-                        </div>
-
-                        <div class="studio-field-group">
-                            <label>@Localizer["Category"]</label>
-                            <select asp-for="CategoryId" required>
-                                <option value="1">Pottery</option>
-                                <option value="2">Jewelry</option>
-                                <option value="3">Textiles</option>
-                                <option value="4">Home Decor</option>
-                            </select>
-                        </div>
+            <div id="productsPanel" style="display: none;">
+                <div class="studio-form-card">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h3><i class="fas fa-boxes"></i> @Localizer["ManageProductsTitle", "Your Catalog Items"]</h3>
+                        <span class="catalog-count-badge">@(ViewBag.Products?.Count ?? 0) Items Total</span>
                     </div>
 
-                    <div class="studio-form-actions">
-                        <button type="submit" class="studio-submit-btn">
-                            <i class="fas fa-save"></i> @Localizer["AddProductBtn"]
-                        </button>
+                    <div class="table-responsive">
+                        <table class="studio-crud-table">
+                            <thead>
+                                <tr>
+                                    <th>@Localizer["ThImage", "Image"]</th>
+                                    <th>@Localizer["ThDetails", "Product Details"]</th>
+                                    <th>@Localizer["ThCategory", "Category"]</th>
+                                    <th>@Localizer["ThPricing", "Price & Discount"]</th>
+                                    <th>@Localizer["ThStock", "Stock"]</th>
+                                    @if (isSeeker) {
+                                        <th>@Localizer["ThArtisan", "Artisan"]</th>
+                                    }
+                                    <th>@Localizer["ThStatus", "Status"]</th>
+                                    <th style="text-align: center;">@Localizer["ThActions", "Actions"]</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (ViewBag.Products != null && ViewBag.Products.Count > 0) {
+                                    foreach (var p in ViewBag.Products) {
+                                        <tr id="product-row-@p.ProductId">
+                                            <td>
+                                                <img src="@p.Images" class="table-thumbnail" alt="Product thumbnail" />
+                                            </td>
+                                            <td>
+                                                <div class="p-title">@p.Title</div>
+                                                <small class="p-desc text-muted">@p.Description</small>
+                                            </td>
+                                            <td>
+                                                <span class="badge-category">@p.CategoryName</span>
+                                            </td>
+                                            <td>
+                                                @if (p.Discount > 0) {
+                                                    <div class="original-price-slashed">EGP @p.Price.ToString("F2")</div>
+                                                    <div class="active-discounted-price">
+                                                        EGP @p.FinalPrice.ToString("F2")
+                                                        <span class="discount-pill">-@p.Discount.ToString("0")%</span>
+                                                    </div>
+                                                } else {
+                                                    <div class="active-discounted-price">EGP @p.Price.ToString("F2")</div>
+                                                }
+                                            </td>
+                                            <td>
+                                                <span class="stock-indicator @(p.Stock <= 5 ? "stock-low" : "stock-ok")">
+                                                    @p.Stock Units
+                                                </span>
+                                            </td>
+                                            @if (isSeeker) {
+                                                <td><span class="artisan-credit-text"><i class="fas fa-palette"></i> @p.HandmadeCreditName</span></td>
+                                            }
+                                            <td>
+                                                <span class="status-toggle-pill @(p.IsActive ? "status-active" : "status-inactive")">
+                                                    @(p.IsActive ? "Active" : "Hidden")
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <div class="crud-action-container">
+                                                    <button type="button" class="btn-crud btn-crud-edit"
+                                                            onclick="openUpdateModal({
+                                                        id: '@p.ProductId' ,
+                                                        title: '@JavaScriptEncoder.Default.Encode(p.Title)' , // FIX: p.Name ->
+                                                        p.Title
+                                                        desc: '@JavaScriptEncoder.Default.Encode(p.Description ?? "")',
+                                                        price: '@p.Price',
+                                                        discount: '@p.Discount',
+                                                        stock: '@p.Stock',
+                                                        categoryId: '@p.CategoryId', // FIX: p.CategoryID -> p.CategoryId
+                                                        isActive: @(p.IsActive ? "true" : "false"),
+                                                        artisanName: '@JavaScriptEncoder.Default.Encode(p.HandmadeCreditName ?? "")'
+                                                        })">
+                                                        <i class="fas fa-edit"></i> Edit
+                                                    </button>
+
+                                                    <form asp-action="DeleteProduct" asp-route-id="@p.ProductId" method="post" onsubmit="return confirm('Are you sure you want to archive/hide this product from your storefront?');" style="display:inline;">
+                                                        @Html.AntiForgeryToken()
+                                                        <button type="submit" class="btn-crud btn-crud-delete" style="background: #fff7ed; color: #c2410c;">
+                                                            <i class="fas fa-eye-slash"></i> Archive
+                                                        </button>
+                                                    </form>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    }
+                                } else {
+                                    <tr>
+                                        <td colspan="@(isSeeker ? 8 : 7)" style="text-align: center; padding: 40px; color: #888;">
+                                            <i class="fas fa-box-open" style="font-size: 2rem; margin-bottom: 10px; display: block;"></i>
+                                            No products found in your catalog. Add your first item using the Dashboard tab panel!
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <div id="updateProductModal" class="studio-modal-backdrop" style="display: none;">
+            <div class="studio-modal-window">
+                <div class="studio-modal-header">
+                    <h3><i class="fas fa-sliders-h"></i> Update Catalog Item</h3>
+                    <button type="button" class="modal-close-x-btn" onclick="closeUpdateModal()">&times;</button>
+                </div>
+                <form asp-action="UpdateProduct" method="post" enctype="multipart/form-data">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="ProductId" id="editProductId" />
+
+                    <div class="studio-modal-body">
+                        <div class="studio-form-grid" style="grid-template-columns: repeat(2, 1fr);">
+
+                            <div class="studio-field-group" id="editArtisanFieldGroup" style="grid-column: span 2; display:none;">
+                                <label><i class="fas fa-hammer"></i> Artisan Name</label>
+                                <input type="text" name="HandmadeCreditName" id="editArtisanName" />
+                            </div>
+
+                            <div class="studio-field-group" style="grid-column: span 2;">
+                                <label>Product Title Name</label>
+                                <input type="text" name="Title" id="editTitle" required />
+                            </div>
+
+                            <div class="studio-field-group">
+                                <label>Base Price (EGP)</label>
+                                <input type="number" step="0.01" name="Price" id="editPrice" required oninput="calculateDiscountPreview()" />
+                            </div>
+
+                            <div class="studio-field-group">
+                                <label>Active Discount (EGP Amount)</label>
+                                <input type="number" step="0.01" name="Discount" id="editDiscount" defaultValue="0.00" oninput="calculateDiscountPreview()" />
+                            </div>
+
+                            <div class="studio-field-group" style="grid-column: span 2; background: #fafafa; padding: 10px; border-radius: 4px; border: 1px dashed #ddd; margin-top: -5px;">
+                                <small style="color: #666; font-weight: 500;">
+                                    Final Customer Checkout Price: <span id="lblDiscountPreview" style="color: #166534; font-weight: 700; font-size: 0.95rem;">EGP 0.00</span>
+                                </small>
+                            </div>
+
+                            <div class="studio-field-group">
+                                <label>Stock Counts</label>
+                                <input type="number" name="Stock" id="editStock" required />
+                            </div>
+
+                            <div class="studio-field-group">
+                                <label>Category Group</label>
+                                <select name="CategoryId" id="editCategoryId" class="studio-select-dropdown" required>
+                                    @if (ViewBag.Categories != null) {
+                                        foreach (var cat in ViewBag.Categories) {
+                                            <option value="@cat.CategoryId">@(isArabic ? cat.NameAr : cat.NameEn)</option>
+                                        }
+                                    }
+                                </select>
+                            </div>
+
+                            <div class="studio-field-group" style="grid-column: span 2;">
+                                <label>Product Visibility Settings</label>
+                                <div style="display: flex; gap: 15px; margin-top: 8px;">
+                                    <label style="font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 6px;">
+                                        <input type="radio" name="IsActive" value="true" id="editStatusActive" /> Visible to Storefront Buyers
+                                    </label>
+                                    <label style="font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 6px;">
+                                        <input type="radio" name="IsActive" value="false" id="editStatusHidden" /> Delist & Hide Completely
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="studio-field-group" style="grid-column: span 2;">
+                                <label>Description Details</label>
+                                <textarea name="Description" id="editDescription" class="studio-textarea-control" rows="3" maxlength="1000"></textarea>
+                            </div>
+
+                            <div class="studio-field-group" style="grid-column: span 2;">
+                                <label>Replace Product Image <small class="text-muted">(Leave completely blank to retain existing)</small></label>
+                                <input type="file" name="ImageFile" id="editImageFileInput" accept="image/*" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="studio-modal-footer">
+                        <button type="button" class="btn-modal-secondary" onclick="closeUpdateModal()">Discard Changes</button>
+                        <button type="submit" class="btn-modal-primary"><i class="fas fa-cloud-upload-alt"></i> Apply Global Updates</button>
                     </div>
                 </form>
             </div>
-
-        </main>
+        </div>
     </div>
 
+    <script>
+            function previewImage(input) {
+                const preview = document.getElementById('imagePreview');
+                const placeholder = document.getElementById('uploadPlaceholder');
+
+                if (input.files && input.files[0]) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        preview.src = e.target.result;
+                        preview.classList.remove('hidden');
+                        placeholder.classList.add('hidden');
+                    }
+                    reader.readAsDataURL(input.files[0]);
+                } else {
+                    preview.src = "#";
+                    preview.classList.add('hidden');
+                    placeholder.classList.remove('hidden');
+                }
+            }
+
+            document.addEventListener("DOMContentLoaded", function () {
+                const input = document.getElementById("categorySearchInput");
+                const dropdown = document.getElementById("categoryDropdownList");
+                const hiddenInput = document.getElementById("selectedCategoryId");
+                const quickAddRow = document.getElementById("quickAddRow");
+                const newCatSpan = document.getElementById("newCategoryValue");
+
+                input.addEventListener("focus", () => {
+                    dropdown.style.display = "block";
+                    filterList();
+                });
+
+                input.addEventListener("input", filterList);
+
+            function filterList() {
+                const query = input.value.toLowerCase().trim();
+                let options = dropdown.querySelectorAll(".option-item:not(.dynamic-add-btn)");
+                let matchFound = false;
+
+                options.forEach(opt => {
+                    const txt = (opt.getAttribute("data-en") + " " + opt.getAttribute("data-ar")).toLowerCase();
+                    if (txt.includes(query)) {
+                        opt.style.display = "block";
+                        if (opt.getAttribute("data-en").toLowerCase() === query || opt.getAttribute("data-ar").toLowerCase() === query) {
+                            matchFound = true;
+                        }
+                    } else {
+                        opt.style.display = "none";
+                    }
+                });
+
+                if (query.length > 0 && !matchFound) {
+                    quickAddRow.style.display = "block";
+                } else {
+                    quickAddRow.style.display = "none";
+                }
+            }
+
+
+                dropdown.addEventListener("click", function(e) {
+                    const target = e.target.closest(".option-item:not(.dynamic-add-btn)");
+                    if (target) {
+                        input.value = target.textContent.trim();
+                        hiddenInput.value = target.getAttribute("data-id");
+                        dropdown.style.display = "none";
+                    }
+                });
+
+                quickAddRow.addEventListener("click", function() {
+                    const newValue = input.value.trim();
+                    const token = document.querySelector('input[name="__RequestVerificationToken"]')?.value;
+
+                    fetch('/Admin/CreateCategoryAjax', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'RequestVerificationToken': token
+                        },
+                        body: JSON.stringify({ NameEn: newValue, NameAr: newValue })
+                    })
+                    .then(res => res.json())
+                    .then(data => {
+                        if (data.success) {
+                            const newOpt = document.createElement("div");
+                            newOpt.className = "option-item";
+                            newOpt.setAttribute("data-id", data.categoryId);
+                            newOpt.setAttribute("data-en", newValue);
+                            newOpt.setAttribute("data-ar", newValue);
+                            newOpt.textContent = newValue;
+                            dropdown.insertBefore(newOpt, quickAddRow);
+
+                            hiddenInput.value = data.categoryId;
+                            dropdown.style.display = "none";
+                            alert("Category successfully generated!");
+                        } else {
+                            alert("Failed to quickly create category lookup.");
+                        }
+                    });
+                });
+
+                document.addEventListener("click", (e) => {
+                    if (!e.target.closest(".custom-combobox")) dropdown.style.display = "none";
+                });
+            });
+
+            async function previewImage(input) {
+                const file = input.files[0];
+                if (!file) return;
+
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const preview = document.getElementById('imagePreview');
+                    preview.src = e.target.result;
+                    preview.classList.remove('hidden');
+                    document.getElementById('uploadPlaceholder').style.display = 'none';
+                }
+                reader.readAsDataURL(file);
+
+                const compressedFile = await compressImageFile(file);
+
+                const dataTransfer = new DataTransfer();
+                dataTransfer.items.add(compressedFile);
+                input.files = dataTransfer.files;
+            }
+
+            function compressImageFile(file) {
+                return new Promise((resolve) => {
+                    const reader = new FileReader();
+                    reader.readAsDataURL(file);
+                    reader.onload = event => {
+                        const img = new Image();
+                        img.src = event.target.result;
+                        img.onload = () => {
+                            const canvas = document.createElement('canvas');
+
+                            const MAX_WIDTH = 800;
+                            let width = img.width;
+                            let height = img.height;
+
+                            if (width > MAX_WIDTH) {
+                                height *= MAX_WIDTH / width;
+                                width = MAX_WIDTH;
+                            }
+
+                            canvas.width = width;
+                            canvas.height = height;
+
+                            const ctx = canvas.getContext('2d');
+                            ctx.drawImage(img, 0, 0, width, height);
+
+                            ctx.canvas.toBlob((blob) => {
+                                const newFile = new File([blob], file.name.replace(/\.[^/.]+$/, "") + ".webp", {
+                                    type: 'image/webp',
+                                    lastModified: Date.now()
+                                });
+                                resolve(newFile);
+                            }, 'image/webp', 0.75);
+                        };
+                    };
+                });
+            }
+
+            document.addEventListener("DOMContentLoaded", function () {
+                const alertBox = document.getElementById("autoDismissAlert");
+                if (alertBox) {
+                    setTimeout(() => {
+                        dismissAlert();
+                    }, 4000);
+                }
+            });
+
+            function dismissAlert() {
+                const alertBox = document.getElementById("autoDismissAlert");
+                if (alertBox) {
+                    alertBox.style.opacity = "0";
+                    alertBox.style.transform = "translateY(-10px)";
+                    setTimeout(() => {
+                        alertBox.remove();
+                    }, 4000);
+                }
+            }
+
+                        // Tab Switching Infrastructure System Engine
+            function switchTab(targetTab) {
+                const dashPanel = document.getElementById("dashboardPanel");
+                const prodPanel = document.getElementById("productsPanel");
+                const navDash = document.getElementById("nav-dashboard");
+                const navProd = document.getElementById("nav-products");
+
+                if (targetTab === 'dashboard') {
+                    dashPanel.style.display = "block";
+                    prodPanel.style.display = "none";
+                    navDash.classList.add("active");
+                    navProd.classList.remove("active");
+                } else if (targetTab === 'products') {
+                    dashPanel.style.display = "none";
+                    prodPanel.style.display = "block";
+                    navDash.classList.remove("active");
+                    navProd.classList.add("active");
+                }
+            }
+
+            // Open and hydrate the Update Item Modal
+            function openUpdateModal(product) {
+                document.getElementById("editProductId").value = product.id;
+                document.getElementById("editTitle").value = product.title;
+                document.getElementById("editDescription").value = product.desc;
+                document.getElementById("editPrice").value = parseFloat(product.price).toFixed(2);
+                document.getElementById("editDiscount").value = parseFloat(product.discount).toFixed(2);
+                document.getElementById("editStock").value = product.stock;
+                document.getElementById("editCategoryId").value = product.categoryId;
+
+                // Status Selection Checkboxes Engine
+                if(product.isActive) {
+                    document.getElementById("editStatusActive").checked = true;
+                } else {
+                    document.getElementById("editStatusHidden").checked = true;
+                }
+
+                // Role conditional display implementation matching view state
+                const artisanGroup = document.getElementById("editArtisanFieldGroup");
+                if(artisanGroup && product.artisanName) {
+                    artisanGroup.style.display = "block";
+                    document.getElementById("editArtisanName").value = product.artisanName;
+                } else if (artisanGroup) {
+                    artisanGroup.style.display = "none";
+                }
+
+                // Compute preview bounds tracking dynamically
+                calculateDiscountPreview();
+
+                // Show the overlay window element seamlessly
+                document.getElementById("updateProductModal").style.display = "flex";
+            }
+
+            function closeUpdateModal() {
+                document.getElementById("updateProductModal").style.display = "none";
+            }
+
+            // Live calculation tracking discount deductions visually inside the form fields
+            function calculateDiscountPreview() {
+                const basePrice = parseFloat(document.getElementById("editPrice").value) || 0;
+                const discountAmount = parseFloat(document.getElementById("editDiscount").value) || 0;
+                const computedFinal = basePrice - discountAmount;
+
+                const previewLabel = document.getElementById("lblDiscountPreview");
+                if (previewLabel) {
+                    if(computedFinal < 0) {
+                        previewLabel.textContent = "Error: Discount exceeds base price!";
+                        previewLabel.style.color = "#dc2626";
+                    } else {
+                        previewLabel.textContent = "EGP " + computedFinal.toFixed(2);
+                        previewLabel.style.color = discountAmount > 0 ? "#166534" : "#111827";
+                    }
+                }
+            }
+    </script>
 </body>
 </html>

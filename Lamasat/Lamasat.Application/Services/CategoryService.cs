@@ -2,6 +2,7 @@
 using AutoMapper;
 using Lamasat.Application.DTOs.Category;
 using Lamasat.Application.Interfaces;
+using Lamasat.Application.Interfaces.IService;
 using Lamasat.Application.Interfaces.Services;
 using Lamasat.Domain;
 

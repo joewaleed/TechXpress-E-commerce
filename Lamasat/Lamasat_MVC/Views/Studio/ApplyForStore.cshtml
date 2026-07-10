@@ -1,0 +1,55 @@
+﻿@model Lamasat.Application.DTOs.Seller.UpdateSellerDto
+@{
+    // Define a safe object immediately
+    var displayModel = Model ?? new Lamasat.Application.DTOs.Seller.UpdateSellerDto();
+}
+
+<div class="studio-onboarding-container" style="max-width: 600px; margin: 80px auto; padding: 40px; font-family: 'Montserrat', sans-serif;">
+    <h2 style="font-family: 'Cormorant Garamond'; font-size: 2.5rem; color: #8a8279;">@Localizer["SetupArtisanStudio"]</h2>
+
+    <form asp-controller="Studio" asp-action="UpdateProfile" method="post" enctype="multipart/form-data">
+        @Html.AntiForgeryToken()
+
+        <input type="hidden" name="SellerId" value="@displayModel.SellerId" />
+
+        <div style="margin-bottom: 25px; text-align: center;">
+            <label style="display:block; margin-bottom:10px; font-weight:bold;">@Localizer["StoreLogo"]</label>
+
+            <div id="logo-preview" style="width: 150px; height: 150px; border: 2px dashed #ddd; margin: 0 auto 10px; overflow: hidden; display: flex; align-items: center; justify-content: center; background-color: #f9f9f9;">
+                <img id="preview-img" src="#" alt="Logo Preview" style="display:none; max-width: 100%; height: auto;" />
+                <span id="preview-placeholder">@Localizer["Upload"]</span>
+            </div>
+
+            <input type="file" name="LogoFile" id="LogoFile" accept="image/*" style="display:none;" />
+            <button type="button" onclick="document.getElementById('LogoFile').click()" style="background:#eee; border:none; padding:8px 16px; border-radius:4px; cursor:pointer;">
+                @Localizer["ChooseFile"]
+            </button>
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <label style="display:block; margin-bottom:8px; font-weight:bold;">@Localizer["StoreName"]</label>
+            <input type="text" name="StoreName" value="@displayModel.StoreName" required style="width:100%; padding:12px; border:1px solid #ddd; border-radius:4px;" />
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <label style="display:block; margin-bottom:8px; font-weight:bold;">@Localizer["StoreDescription"]</label>
+            <textarea name="StoreDescription" rows="4" style="width:100%; padding:12px; border:1px solid #ddd; border-radius:4px;">@displayModel.StoreDescription</textarea>
+        </div>
+
+        <button type="submit" style="background:#8a8279; color:#fff; padding:12px 24px; border:none; cursor:pointer;">@Localizer["SaveChanges"]</button>
+    </form>
+</div>
+
+@section Scripts {
+    <script>
+        document.getElementById('LogoFile').onchange = function (evt) {
+            const [file] = this.files;
+            if (file) {
+                const previewImg = document.getElementById('preview-img');
+                previewImg.src = URL.createObjectURL(file);
+                previewImg.style.display = 'block';
+                document.getElementById('preview-placeholder').style.display = 'none';
+            }
+        };
+    </script>
+}

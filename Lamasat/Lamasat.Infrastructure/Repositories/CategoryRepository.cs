@@ -21,33 +21,30 @@ namespace Lamasat.Infrastructure.Repositories
                 .FirstOrDefaultAsync(c => c.CategoryId == categoryId);
         }
 
-        public async Task<IEnumerable<Category>> GetMainCategoriesAsync()
-        {
+        public async Task<IEnumerable<Category>> GetMainCategoriesAsync() {
             return await _dbSet
                 .Where(c => c.ParentId == null)
-                .OrderBy(c => c.CategoryName)
+                .OrderBy(c => c.NameEn)
                 .ToListAsync();
         }
 
-        public async Task<IEnumerable<Category>> GetSubCategoriesAsync(int parentId)
-        {
+        public async Task<IEnumerable<Category>> GetSubCategoriesAsync(int parentId) {
             return await _dbSet
                 .Where(c => c.ParentId == parentId)
-                .OrderBy(c => c.CategoryName)
+                .OrderBy(c => c.NameEn)
                 .ToListAsync();
         }
 
-        public async Task<IEnumerable<Category>> GetCategoriesWithProductCountsAsync()
-        {
+        public async Task<IEnumerable<Category>> GetCategoriesWithProductCountsAsync() {
             return await _dbSet
                 .Include(c => c.Products)
-                .Select(c => new Category
-                {
+                .Select(c => new Category {
                     CategoryId = c.CategoryId,
-                    CategoryName = c.CategoryName,
+                    NameEn = c.NameEn, 
+                    NameAr = c.NameAr,
                     Products = c.Products.Where(p => p.IsActive).ToList()
                 })
-                .OrderBy(c => c.CategoryName)
+                .OrderBy(c => c.NameEn)
                 .ToListAsync();
         }
 

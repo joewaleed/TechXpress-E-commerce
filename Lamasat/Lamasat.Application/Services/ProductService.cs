@@ -1,6 +1,8 @@
 ﻿using AutoMapper;
+using CloudinaryDotNet.Actions;
 using Lamasat.Application.DTOs.Product;
 using Lamasat.Application.Interfaces;
+using Lamasat.Application.Interfaces.IService;
 using Lamasat.Application.Interfaces.Services;
 using Lamasat.Domain;
 
@@ -8,6 +10,7 @@ namespace Lamasat.Application.Services
 {
     public class ProductService : IProductService
     {
+        private readonly IPhotoService _photoService;
         private readonly IProductRepository _productRepository;
         private readonly IMapper _mapper;
 
@@ -78,14 +81,39 @@ namespace Lamasat.Application.Services
             return _mapper.Map<IEnumerable<ProductDto>>(products);
         }
 
-        public async Task<ProductDto> CreateProductAsync(CreateProductDto createDto)
-        {
+        public ProductService(IProductRepository productRepository,IMapper mapper,IPhotoService photoService) {
+            _productRepository = productRepository;
+            _mapper = mapper;
+            _photoService = photoService;
+        }
+
+        public async Task<ProductDto> CreateProductAsync(CreateProductDto createDto) {
             var product = _mapper.Map<Product>(createDto);
             product.IsActive = true;
             product.CreatedAt = DateTime.UtcNow;
 
-            await _productRepository.AddAsync(product);
-            await _productRepository.SaveChangesAsync();
+            string uploadedPublicId = null;
+
+            if (createDto.ImageFile != null && createDto.ImageFile.Length > 0) {
+                var uploadResult = await _photoService.AddPhotoAsync(createDto.ImageFile);
+
+                if (uploadResult.Error != null) {
+                    throw new Exception($"Cloudinary Upload Failed: {uploadResult.Error.Message}");
+                }
+
+                product.ImageUrl = uploadResult.SecureUrl.ToString();
+                uploadedPublicId = uploadResult.PublicId;
+            }
+
+            try {
+                await _productRepository.AddAsync(product);
+                await _productRepository.SaveChangesAsync();
+            } catch (Exception dbEx) {
+                if (!string.IsNullOrEmpty(uploadedPublicId)) {
+                    await _photoService.DeletePhotoAsync(uploadedPublicId);
+                }
+                throw new Exception($"Database Save Failed. Internal Error: {dbEx.Message}");
+            }
 
             return _mapper.Map<ProductDto>(product);
         }

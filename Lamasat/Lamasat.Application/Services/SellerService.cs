@@ -1,9 +1,7 @@
-﻿using System.Collections.Generic;
-using System.Threading.Tasks;
-using AutoMapper;
+﻿using AutoMapper;
 using Lamasat.Application.DTOs.Seller;
 using Lamasat.Application.Interfaces;
-using Lamasat.Application.Interfaces.Services;
+using Lamasat.Application.Interfaces.IService;
 using Lamasat.Domain;
 
 namespace Lamasat.Application.Services
@@ -202,6 +200,20 @@ namespace Lamasat.Application.Services
         {
             var seller = await _sellerRepository.GetByIdAsync(sellerId);
             return seller?.Balance ?? 0;
+        }
+
+        public async Task<IEnumerable<SellerDto>> GetPendingSellersAsync() {
+            // Implementation matching your repository
+            var sellers = await _sellerRepository.GetPendingVerificationSellersAsync();
+            return _mapper.Map<IEnumerable<SellerDto>>(sellers);
+        }
+
+        public async Task<bool> UpdateVerificationStatusAsync(int sellerId, string status) {
+            var seller = await _sellerRepository.GetByIdAsync(sellerId);
+            if (seller == null) return false;
+            seller.VerificationStatus = status;
+            await _sellerRepository.SaveChangesAsync();
+            return true;
         }
     }
 }

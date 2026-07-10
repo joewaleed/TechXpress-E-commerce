@@ -3,7 +3,8 @@
     public class CategoryDto
     {
         public int CategoryId { get; set; }
-        public string CategoryName { get; set; } = string.Empty;
+        public string NameEn { get; set; } = string.Empty;
+        public string NameAr { get; set; } = string.Empty;
         public string? SubCategory { get; set; }
         public int? ParentId { get; set; }
         public string? ParentName { get; set; }

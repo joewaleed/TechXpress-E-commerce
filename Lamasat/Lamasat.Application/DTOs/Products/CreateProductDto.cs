@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Http;
 
 namespace Lamasat.Application.DTOs.Product
 {
@@ -28,7 +29,7 @@ namespace Lamasat.Application.DTOs.Product
         [Range(0, int.MaxValue)]
         public int Stock { get; set; }
 
-        public string? Images { get; set; }
         public string? HandmadeCreditName { get; set; }
+        public IFormFile ImageFile { get; set; } = null!;
     }
 }

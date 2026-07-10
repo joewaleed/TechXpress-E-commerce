@@ -1,0 +1,142 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"] | Lamsat Admin</title>
+
+    <link rel="stylesheet" href="~/style/style-dashboard.css" asp-append-version="true">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+            body {
+                margin: 0;
+                padding: 0;
+                background-color: #faf8f5;
+                font-family: 'Montserrat', sans-serif;
+            }
+
+            .back-to-site {
+                padding: 12px 20px;
+                margin-top: auto;
+                color: #bfa37a;
+                text-decoration: none;
+                font-size: 0.9rem;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                border-top: 1px solid #333;
+            }
+
+                .back-to-site:hover {
+                    background: #2a2a2a;
+                    color: #fff;
+                }
+
+            .badge {
+                padding: 6px 12px;
+                border-radius: 20px;
+                font-size: 0.8rem;
+                font-weight: 600;
+                display: inline-block;
+            }
+
+            .badge-active {
+                background-color: #e2f0d9;
+                color: #385723;
+            }
+
+            .badge-banned {
+                background-color: #fce4d6;
+                color: #c65911;
+            }
+
+            .badge-admin {
+                background-color: #d9e1f2;
+                color: #1f4e78;
+            }
+
+            .badge-buyer {
+                background-color: #fff2cc;
+                color: #7f6000;
+            }
+
+            .badge-seeker {
+                background-color: #fff3cd;
+                color: #856404;
+            }
+
+            .btn-action {
+                padding: 6px 14px;
+                border-radius: 4px;
+                text-decoration: none;
+                font-size: 0.85rem;
+                font-weight: 500;
+                border: none;
+                cursor: pointer;
+                transition: background 0.2s;
+            }
+
+            .btn-reject {
+                background: #f8d7da;
+                color: #721c24;
+                margin-left: 5px;
+            }
+
+                .btn-reject:hover {
+                    background: #f5c6cb;
+                }
+
+            .btn-approve {
+                background: #d4edda;
+                color: #155724;
+                margin-left: 5px;
+            }
+
+                .btn-approve:hover {
+                    background: #c3e6cb;
+                }
+
+            /* Sidebar item pointer cursor style */
+            .nav-item {
+                cursor: pointer;
+            }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar" id="sidebar">
+        <h2>Lams<span>a</span>t</h2>
+        <div class="nav-item active" id="tab-dashboard" onclick="showSection('dashboard')">
+            <i class="fas fa-tachometer-alt"></i> Dashboard
+        </div>
+        <div class="nav-item" id="tab-sellers" onclick="showSection('sellers')">
+            <i class="fas fa-store"></i> Sellers
+        </div>
+        <div class="nav-item" id="tab-disputes" onclick="showSection('disputes')">
+            <i class="fas fa-gavel"></i> Disputes
+        </div>
+        <div class="nav-item" id="tab-analytics" onclick="showSection('analytics')">
+            <i class="fas fa-chart-line"></i> Analytics
+        </div>
+
+        <a href="/" class="back-to-site">
+            <i class="fas fa-arrow-left"></i> View Live Site
+        </a>
+    </div>
+
+    <div class="main">
+        <div class="top-bar">
+            <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+            <div class="admin-badge">Admin Portal</div>
+        </div>
+
+        @RenderBody()
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="~/js/js-dashboard.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,5 +1,10 @@
 ﻿using Lamasat.Application.DTOs.Product;
+using Lamasat.Application.DTOs.Seller;
+using Lamasat.Application.Interfaces.IService;
 using Lamasat.Application.Interfaces.Services;
+using Lamasat.Application.Services;
+using Lamasat.Domain;
+using Lamasat.Infrastructure.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
@@ -8,35 +13,90 @@ namespace Lamasat.Web.Controllers {
     [Authorize(Roles = "Seller,Seeker")]
     public class StudioController : Controller {
         private readonly IProductService _productService;
+        private readonly ICategoryService _categoryService;
+        private readonly ISellerService _sellerService;
+        private readonly ICloudinaryService _cloudinaryService;
 
-        public StudioController(IProductService productService) {
+        public StudioController(
+            IProductService productService,
+            ICategoryService categoryService,
+            ISellerService sellerService,
+            ICloudinaryService cloudinaryService) {
             _productService = productService;
+            _categoryService = categoryService;
+            _sellerService = sellerService;
+            _cloudinaryService = cloudinaryService;
         }
 
         [HttpGet]
-        public IActionResult Index() {
+        public IActionResult ApplyForStore() {
+            var model = new Lamasat.Application.DTOs.Seller.UpdateSellerDto();
+            return View(model);
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Index() {
+            var userId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)?.Value ?? "0");
+            var seller = await _sellerService.GetSellerByUserIdAsync(userId);
+            if (seller == null) return View("ApplyForStore");
+            if (seller.VerificationStatus != "Approved") return View("PendingReview");
+            ViewBag.Categories = await _categoryService.GetAllCategoriesAsync();
+            var products = await _productService.GetProductsBySellerAsync(seller.SellerId);
+            ViewBag.Products = products ?? new List<ProductDto>();
+
             return View();
+        }
+
+        private async Task<int?> GetSellerId() {
+            var userIdClaim = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+
+            if (int.TryParse(userIdClaim, out int userId)) {
+                var sellerProfile = await _sellerService.GetSellerByUserIdAsync(userId);
+
+                if (sellerProfile != null) {
+                    return sellerProfile.SellerId;
+                }
+            }
+
+            return null;
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> CreateProduct(CreateProductDto dto) {
             if (!ModelState.IsValid) {
-                return View("Index", dto);
+                ViewBag.Categories = await _categoryService.GetMainCategoriesAsync();
+                return View(dto);
             }
 
             try {
-                if (!User.IsInRole("Seeker")) {
-                    dto.HandmadeCreditName = null;
+                var sellerId = await GetSellerId();
+                if (!sellerId.HasValue) {
+                    TempData["Error"] = "You need to be a seller to add products.";
+                    return RedirectToAction(nameof(Index));
                 }
-                await _productService.CreateProductAsync(dto);
 
-                TempData["Success"] = "Product added successfully!";
+                dto.SellerId = sellerId.Value;
+
+                var product = await _productService.CreateProductAsync(dto);
+
+                TempData["Success"] = $"Product '{product.Title}' added successfully!";
                 return RedirectToAction(nameof(Index));
             } catch (Exception ex) {
-                ModelState.AddModelError("", ex.Message);
-                return View("Index", dto);
+                TempData["Error"] = ex.Message;
+                ViewBag.Categories = await _categoryService.GetMainCategoriesAsync();
+                return View(dto);
             }
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> UpdateProfile(UpdateSellerDto dto) {
+            if (dto.LogoFile != null) {
+                dto.LogoUrl = await _cloudinaryService.UploadLogoAsync(dto.LogoFile);
+            }
+            await _sellerService.UpdateSellerAsync(dto);
+            return RedirectToAction(nameof(Index));
         }
     }
 }

@@ -1,4 +1,6 @@
-﻿using Lamasat.Application.Interfaces;
+﻿using Lamasat.Application.Common;
+using Lamasat.Application.Interfaces;
+using Lamasat.Application.Interfaces.IService;
 using Lamasat.Application.Interfaces.Services;
 using Lamasat.Application.Mappings;
 using Lamasat.Application.Services;
@@ -6,6 +8,7 @@ using Lamasat.Application.Settings;
 using Lamasat.Domain;
 using Lamasat.Infrastructure;
 using Lamasat.Infrastructure.Repositories;
+using Lamasat.Infrastructure.Services;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
@@ -100,6 +103,11 @@ namespace Lamasat_MVC
                     options.Cookie.SameSite = SameSiteMode.Lax;
                 });
 
+            builder.Services.Configure<CloudinarySettings>(builder.Configuration.GetSection("CloudinarySettings"));
+            builder.Services.AddScoped<IPhotoService, PhotoService>();
+            builder.Services.AddScoped<ISellerService, SellerService>();
+            builder.Services.AddScoped<ICloudinaryService, CloudinaryService>();
+
             // ========================================
             // 6. JWT Configuration (Optional - for API)
             // ========================================
@@ -159,7 +167,7 @@ namespace Lamasat_MVC
             // 9. AutoMapper
             // ========================================
 
-            builder.Services.AddAutoMapper(typeof(MappingProfile).Assembly);
+            builder.Services.AddAutoMapper(cfg => { }, typeof(Lamasat.Application.Mappings.MappingProfile).Assembly);
 
             // ========================================
             // 10. Register Services

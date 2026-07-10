@@ -1,4 +1,5 @@
-﻿using Lamasat.Application.Interfaces.Services;
+﻿using Lamasat.Application.Interfaces.IService;
+using Lamasat.Application.Interfaces.Services;
 using Lamasat_MVC.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;

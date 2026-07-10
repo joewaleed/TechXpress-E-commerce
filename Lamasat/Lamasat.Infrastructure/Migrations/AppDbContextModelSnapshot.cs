@@ -31,7 +31,12 @@ namespace Lamasat.Infrastructure.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("CategoryId"));
 
-                    b.Property<string>("CategoryName")
+                    b.Property<string>("NameAr")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("NameEn")
                         .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
@@ -49,7 +54,10 @@ namespace Lamasat.Infrastructure.Migrations
 
                     b.HasIndex("ParentId");
 
-                    b.HasIndex(new[] { "CategoryName" }, "UQ__Categori__8517B2E032C313A7")
+                    b.HasIndex(new[] { "NameEn" }, "UQ__Categori__8517B2E032C313A7")
+                        .IsUnique();
+
+                    b.HasIndex(new[] { "NameAr" }, "UQ__Categori__8517B2E0D1D8B3A6")
                         .IsUnique();
 
                     b.ToTable("Categories");
@@ -189,7 +197,11 @@ namespace Lamasat.Infrastructure.Migrations
                     b.Property<decimal>("Discount")
                         .HasColumnType("decimal(5, 2)");
 
-                    b.Property<string>("Images")
+                    b.Property<string>("HandmadeCreditName")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ImageUrl")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<bool>("IsActive")
@@ -278,6 +290,9 @@ namespace Lamasat.Infrastructure.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("datetime")
                         .HasDefaultValueSql("(getdate())");
+
+                    b.Property<string>("RejectionReason")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("StoreDescription")
                         .HasMaxLength(500)

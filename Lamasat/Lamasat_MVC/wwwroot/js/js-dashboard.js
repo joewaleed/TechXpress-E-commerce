@@ -16,12 +16,31 @@
         document.getElementById('sidebar').classList.toggle('open');
     });
 
-    function showSection(section) {
-        document.querySelectorAll('.section').forEach(s => s.classList.remove('active-section'));
-        document.getElementById(section + 'Section').classList.add('active-section');
-        document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
-        event.target.closest('.nav-item').classList.add('active');
-    }
+function showSection(sectionId) {
+    // 1. Array of all section name keys inside your main container
+    const sections = ['dashboard', 'categories', 'sellers', 'disputes', 'analytics'];
+
+    sections.forEach(sec => {
+        const element = document.getElementById(sec + 'Section');
+        if (element) {
+            if (sec === sectionId) {
+                // Show active section
+                element.style.display = 'block';
+                element.classList.add('active-section');
+            } else {
+                // Hide all other section containers completely
+                element.style.display = 'none';
+                element.classList.remove('active-section');
+            }
+        }
+    });
+
+    document.querySelectorAll('.nav-item').forEach(item => {
+        item.classList.remove('active');
+    });
+
+    event.currentTarget.classList.add('active');
+}
 
     function approveSeller(btn) {
         btn.closest('tr').remove();

@@ -1,4 +1,5 @@
-﻿using Lamasat.Application.DTOs.Product;
+﻿using CloudinaryDotNet.Actions;
+using Lamasat.Application.DTOs.Product;
 
 namespace Lamasat.Application.Interfaces.Services
 {

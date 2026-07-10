@@ -1,16 +1,13 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace Lamasat.Application.DTOs.Category
-{
-    public class CreateCategoryDto
-    {
+namespace Lamasat.Application.DTOs.Category {
+    public class CreateCategoryDto {
         [Required]
         [MaxLength(100)]
-        public string CategoryName { get; set; } = string.Empty;
+        public string NameEn { get; set; } = string.Empty;
 
+        [Required]
         [MaxLength(100)]
-        public string? SubCategory { get; set; }
-
-        public int? ParentId { get; set; }
+        public string NameAr { get; set; } = string.Empty;
     }
 }

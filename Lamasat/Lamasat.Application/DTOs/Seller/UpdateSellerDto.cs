@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using Microsoft.AspNetCore.Http;
+using System.ComponentModel.DataAnnotations;
 
 namespace Lamasat.Application.DTOs.Seller
 {
@@ -14,6 +15,10 @@ namespace Lamasat.Application.DTOs.Seller
         [MaxLength(500)]
         public string? StoreDescription { get; set; }
 
-        public string? StoreLogo { get; set; }
+        public IFormFile? LogoFile { get; set; }
+        public string? LogoUrl { get; set; }
+
+        public string? RejectionReason { get; set; }
+        public string VerificationStatus { get; set; } = "Pending";
     }
 }

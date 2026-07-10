@@ -21,14 +21,14 @@ public partial class Product
 
     public int Stock { get; set; }
 
-    public string? Images { get; set; }
+    public string ImageUrl { get; set; } = string.Empty;
 
     public bool IsActive { get; set; }
 
     public DateTime CreatedAt { get; set; }
 
     public virtual Category Category { get; set; } = null!;
-
+    public string? HandmadeCreditName { get; set; }
     public virtual ICollection<OrderItem> OrderItems { get; set; } = new List<OrderItem>();
 
     public virtual ICollection<Review> Reviews { get; set; } = new List<Review>();

@@ -1,5 +1,6 @@
 ﻿using Lamasat.Application.DTOs.Product;
 using Lamasat.Application.DTOs.Seller;
+using Lamasat.Application.Interfaces.IService;
 using Lamasat.Application.Interfaces.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;

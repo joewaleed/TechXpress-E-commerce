@@ -183,4 +183,19 @@
   <data name="AddProductBtn" xml:space="preserve">
     <value>Add Product to Studio</value>
   </data>
+  <data name="ProductDescriptionLabel" xml:space="preserve">
+    <value>Product Description</value>
+  </data>
+  <data name="ProductDescriptionPlaceholder" xml:space="preserve">
+    <value>Tell the story behind your handmade masterpiece...</value>
+  </data>
+  <data name="DescriptionHelpText" xml:space="preserve">
+    <value>Maximum 1000 characters. Describe materials and technique.</value>
+  </data>
+  <data name="ProductImageLabel" xml:space="preserve">
+    <value>Product Image</value>
+  </data>
+  <data name="UploadImagePlaceholder" xml:space="preserve">
+    <value>Click or drag an image here to upload</value>
+  </data>
 </root>

@@ -37,10 +37,12 @@ public partial class AppDbContext : DbContext
         {
             entity.HasKey(e => e.CategoryId).HasName("PK__Categori__19093A2B7DE37C70");
 
-            entity.HasIndex(e => e.CategoryName, "UQ__Categori__8517B2E032C313A7").IsUnique();
+            entity.HasIndex(e => e.NameEn, "UQ__Categori__8517B2E032C313A7").IsUnique();
+            entity.HasIndex(e => e.NameAr, "UQ__Categori__8517B2E0D1D8B3A6").IsUnique();
 
             entity.Property(e => e.CategoryId).HasColumnName("CategoryID");
-            entity.Property(e => e.CategoryName).HasMaxLength(100);
+            entity.Property(c => c.NameEn).IsRequired().HasMaxLength(100);
+            entity.Property(c => c.NameAr).IsRequired().HasMaxLength(100);
             entity.Property(e => e.ParentId).HasColumnName("ParentID");
             entity.Property(e => e.SubCategory).HasMaxLength(100);
 

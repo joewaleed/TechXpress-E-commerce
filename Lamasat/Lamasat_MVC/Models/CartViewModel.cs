@@ -1,7 +1,5 @@
-﻿namespace Lamasat_MVC.Models
-{
-    public class CartItem
-    {
+﻿namespace Lamasat_MVC.Models {
+    public class CartItem {
         public int ProductId { get; set; }
         public string Title { get; set; } = string.Empty;
         public string? ImageUrl { get; set; }
@@ -11,8 +9,7 @@
         public int Stock { get; set; }
     }
 
-    public class CartViewModel
-    {
+    public class CartViewModel {
         public List<CartItem> Items { get; set; } = new();
         public decimal Subtotal => Items.Sum(i => i.Total);
         public decimal Tax => Subtotal * 0.14m;

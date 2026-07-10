@@ -16,12 +16,17 @@ namespace Lamasat.Application.Mappings
             // Product mappings
             CreateMap<Product, ProductDto>()
                 .ForMember(dest => dest.SellerName, opt => opt.MapFrom(src => src.Seller.StoreName))
-                .ForMember(dest => dest.CategoryName, opt => opt.MapFrom(src => src.Category.CategoryName))
+                .ForMember(dest => dest.CategoryName, opt => opt.MapFrom(src => src.Category.NameEn))
+                .ForMember(dest => dest.CategoryName, opt => opt.MapFrom(src => src.Category.NameAr))
                 .ForMember(dest => dest.AverageRating, opt => opt.MapFrom(src => src.Reviews.Any() ? src.Reviews.Average(r => r.Rating) : 0))
-                .ForMember(dest => dest.ReviewsCount, opt => opt.MapFrom(src => src.Reviews.Count));
+                .ForMember(dest => dest.ReviewsCount, opt => opt.MapFrom(src => src.Reviews.Count))
+                .ForMember(dest => dest.Images, opt => opt.MapFrom(src => src.ImageUrl));
 
-            CreateMap<CreateProductDto, Product>();
-            CreateMap<UpdateProductDto, Product>();
+            CreateMap<CreateProductDto, Product>()
+            .ForMember(dest => dest.ImageUrl, opt => opt.Ignore())
+            .ForMember(dest => dest.Title, opt => opt.MapFrom(src => src.Name));
+            CreateMap<UpdateProductDto, Product>()
+            .ForAllMembers(opts => opts.Condition((src, dest, srcMember) => srcMember != null));
 
             // Category mappings
             CreateMap<Category, CategoryDto>()

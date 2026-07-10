@@ -1,6 +1,8 @@
-﻿using Lamasat.Application.Interfaces.Services;
+﻿using Lamasat.Application.Interfaces.IService;
+using Lamasat.Application.Interfaces.Services;
 using Lamasat_MVC.Models;
 using Microsoft.AspNetCore.Mvc;
+using System.Globalization;
 
 namespace Lamasat_MVC.Controllers
 {
@@ -43,17 +45,22 @@ namespace Lamasat_MVC.Controllers
             return View(viewModel);
         }
 
-        public async Task<IActionResult> Category(int id, string? sortBy, bool ascending = true)
-        {
+        public async Task<IActionResult> Category(int id, string? sortBy, bool ascending = true) {
             var products = await _productService.GetProductsByCategoryAsync(id);
             var category = await _categoryService.GetCategoryByIdAsync(id);
 
-            ViewBag.CategoryName = category?.CategoryName ?? "Category";
+            // 1. Detect if the user is currently viewing the Arabic version of the site
+            var isArabic = CultureInfo.CurrentCulture.TwoLetterISOLanguageName.Equals("ar", StringComparison.OrdinalIgnoreCase);
+
+            // 2. Fall back cleanly to the correct localized field string
+            ViewBag.CategoryName = category != null
+                ? (isArabic ? category.NameAr : category.NameEn)
+                : "Category";
+
             ViewBag.CategoryId = id;
 
-            // Apply sorting
-            products = sortBy?.ToLower() switch
-            {
+            // Apply sorting (This logic remains perfect!)
+            products = sortBy?.ToLower() switch {
                 "price" => ascending ? products.OrderBy(p => p.Price) : products.OrderByDescending(p => p.Price),
                 "name" => ascending ? products.OrderBy(p => p.Title) : products.OrderByDescending(p => p.Title),
                 "newest" => products.OrderByDescending(p => p.CreatedAt),

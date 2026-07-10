@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using AutoMapper;
 using Lamasat.Application.DTOs.User;
 using Lamasat.Application.Interfaces;
+using Lamasat.Application.Interfaces.IService;
 using Lamasat.Application.Interfaces.Services;
 using Lamasat.Domain;
 
@@ -50,6 +51,19 @@ namespace Lamasat.Application.Services
         {
             var user = await _userRepository.GetUserWithOrdersAsync(userId);
             return user == null ? null : _mapper.Map<UserDto>(user);
+        }
+
+        public async Task ToggleUserStatusAsync(int userId, bool isActive) {
+            // 1. Fetch the user from your repository
+            var user = await _userRepository.GetByIdAsync(userId);
+
+            if (user != null) {
+                // 2. Update the status
+                user.IsActive = isActive;
+
+                // 3. Save the changes
+                await _userRepository.UpdateUserProfileAsync(user);
+            }
         }
 
         public async Task<UserDto?> GetUserWithReviewsAsync(int userId)

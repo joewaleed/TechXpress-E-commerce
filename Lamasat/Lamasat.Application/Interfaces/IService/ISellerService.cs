@@ -1,6 +1,6 @@
 ﻿using Lamasat.Application.DTOs.Seller;
 
-namespace Lamasat.Application.Interfaces.Services
+namespace Lamasat.Application.Interfaces.IService
 {
     public interface ISellerService
     {
@@ -21,5 +21,7 @@ namespace Lamasat.Application.Interfaces.Services
         Task<bool> ProcessWithdrawalAsync(int withdrawalId, string status);
         Task<IEnumerable<WithdrawalDto>> GetSellerWithdrawalsAsync(int sellerId);
         Task<decimal> GetSellerBalanceAsync(int sellerId);
+        Task<IEnumerable<SellerDto>> GetPendingSellersAsync();
+        Task<bool> UpdateVerificationStatusAsync(int sellerId, string status);
     }
 }
